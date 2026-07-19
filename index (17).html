@@ -1,0 +1,3066 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloxStar! | Ultimate Adopt Me Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #111827;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        header {
+            height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-family: 'Titan One', 'Baloo 2', Arial, sans-serif;
+            font-size: 30px;
+            font-weight: 400;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.12);
+        }
+
+        .logo-star {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+        }
+
+        .logo span {
+            font-family: 'Titan One', 'Baloo 2', Arial, sans-serif;
+            font-weight: 400;
+            color: #f97316;
+        }
+
+        nav a {
+            margin: 10px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .cart-trigger {
+            cursor: pointer;
+            font-size: 18px;
+            background: #f3f4f6;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* STORE INFO BANNER */
+        .store-info-banner {
+            background: linear-gradient(180deg, #10131f 0%, #171b2c 100%);
+            padding: 2.5rem 6% 2.75rem;
+            text-align: center;
+        }
+        .sib-title { font-size: 30px; color: #ffffff; margin: 0 0 6px; font-weight: 700; }
+        .sib-star { color: #f5c542; }
+        .sib-subtitle { font-size: 15px; color: #c9cdda; margin: 0 auto 22px; max-width: 500px; }
+        .sib-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            max-width: 640px;
+            margin: 0 auto 16px;
+        }
+        .sib-box p { font-size: 14px; color: #c9cdda; margin: 0 0 10px; line-height: 1.6; }
+        .sib-box p:last-child { margin-bottom: 0; }
+        .sib-contact-label { font-size: 12px; color: #8a8fa3; margin-bottom: 10px; }
+        .sib-contact-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .sib-contact-row:last-child { margin-bottom: 0; }
+        .sib-contact-row span { font-size: 14px; color: #ffffff; }
+
+        /* SLIDER */
+        .slider {
+            width: 100%;
+            aspect-ratio: 1280 / 164;
+            position: relative;
+            background: #eaeaea;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .slide.active { opacity: 1; }
+        .slide img { width: 100%; height: 100%; object-fit: fill; }
+
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: 0;
+            font-size: 25px;
+            padding: 10px 15px;
+            cursor: pointer;
+            z-index: 5;
+            border-radius: 5px;
+        }
+        .prev { left: 20px; }
+        .next { right: 20px; }
+
+        /* HERO */
+        .hero { text-align: center; padding: 30px 20px; }
+        .hero h1 { font-size: 42px; }
+        .hero p { font-size: 18px; color: #64748b; }
+
+        /* CONTROLS */
+        .controls { display: flex; flex-direction: column; align-items: center; margin: 20px; }
+        .search-box {
+            width: 70%; padding: 15px; border-radius: 30px;
+            border: 2px solid #2563eb; font-size: 16px; text-align: center; outline: none;
+        }
+
+        .cat-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 15px; }
+        .cat-tab {
+            padding: 8px 18px; border-radius: 20px; border: 2px solid #e5e7eb;
+            background: white; font-weight: bold; cursor: pointer; font-size: 14px;
+            transition: transform 0.15s, border-color 0.15s, background 0.15s, color 0.15s;
+        }
+        .cat-tab:hover { transform: scale(1.08); border-color: #2563eb; color: #2563eb; }
+        .cat-tab.active { background: #2563eb; color: white; border-color: #2563eb; }
+        .tab-icon { width: 18px; height: 18px; object-fit: contain; vertical-align: middle; margin-right: 4px; border-radius: 4px; }
+
+        /* TIER FILTER TABS */
+        .tier-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+        .tier-tab {
+            padding: 6px 16px; border-radius: 20px; border: 2px solid #e5e7eb;
+            background: white; font-weight: bold; cursor: pointer; font-size: 13px;
+            transition: transform 0.15s, border-color 0.15s, background 0.15s, color 0.15s;
+        }
+        .tier-tab:hover { transform: scale(1.08); }
+        .tier-tab[data-tier="high"].active { background: #f59e0b; color: white; border-color: #f59e0b; }
+        .tier-tab[data-tier="mid"].active { background: #8b5cf6; color: white; border-color: #8b5cf6; }
+        .tier-tab[data-tier="low"].active { background: #64748b; color: white; border-color: #64748b; }
+        .tier-tab[data-tier="all"].active { background: #2563eb; color: white; border-color: #2563eb; }
+
+        /* TIER BADGES ON PET CARDS */
+        .tier-badge {
+            display: inline-block; font-size: 10px; font-weight: 900; padding: 3px 9px;
+            border-radius: 8px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
+        }
+        .tier-badge.high { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; }
+        .tier-badge.mid { background: #ede9fe; color: #6d28d9; border: 1px solid #8b5cf6; }
+        .tier-badge.low { background: #f1f5f9; color: #475569; border: 1px solid #94a3b8; }
+
+        /* PRODUCTS GRID */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .card {
+            background: white; padding: 20px; border-radius: 20px;
+            text-align: center; box-shadow: 0 8px 166px rgba(0,0,0,0.04);
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: transform 0.2s;
+        }
+        .card {
+            border: 2px solid transparent;
+        }
+        .card:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: #2563eb;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+        }
+        .card:hover .pet-title { color: #2563eb; }
+
+        nav a { transition: color 0.2s, transform 0.2s; display: inline-block; }
+        nav a:hover { color: #2563eb; transform: scale(1.1); }
+
+        .v-btn { transition: transform 0.15s, border-color 0.15s, color 0.15s; }
+        .v-btn:hover { transform: scale(1.12); border-color: #2563eb; color: #2563eb; }
+
+        .buy { transition: background 0.2s, transform 0.15s; }
+        .buy:hover { transform: scale(1.05); }
+
+        .img-container {
+            position: relative; width: 140px; height: 140px; margin: 0 auto 10px auto;
+            background: #f8fafc; border-radius: 12px; padding: 5px;
+            overflow: hidden; display: flex; align-items: center; justify-content: center;
+        }
+        .img-container img { width: 100%; height: 100%; object-fit: contain; }
+        .img-container::after {
+            content: "BloxStar!"; position: absolute; font-size: 18px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 1px; color: rgba(37, 99, 235, 0.15);
+            transform: rotate(-30deg); white-space: nowrap; pointer-events: none; user-select: none;
+        }
+
+        /* MINI WATERMARK — used on smaller thumbnails (cart items, admin deal cards) */
+        .wm-mini { position: relative; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
+        .wm-mini::after {
+            content: "BloxStar!"; position: absolute; font-size: 9px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 0.5px; color: rgba(37, 99, 235, 0.35);
+            transform: rotate(-30deg); white-space: nowrap; pointer-events: none; user-select: none;
+        }
+
+        .pet-title { font-size: 17px; font-weight: bold; margin: 8px 0; height: 44px; display: flex; align-items: center; justify-content: center; }
+
+        /* VARIANTS */
+        .variants { display: flex; justify-content: center; gap: 8px; margin: 10px 0; }
+        .v-btn { padding: 5px 10px; border: 1px solid #e5e7eb; border-radius: 12px; background: white; cursor: pointer; font-weight: bold; font-size: 11px; }
+        .v-btn.normal.active { background: #e5e7eb; color: #374151; }
+        .v-btn.neon.active { background: #22c55e; color: white; box-shadow: 0 0 6px rgba(34, 197, 94, 0.4); }
+        .v-btn.mega.active { background: #a855f7; color: white; box-shadow: 0 0 6px rgba(168, 85, 247, 0.4); }
+
+        .price { font-size: 22px; font-weight: bold; color: #16a34a; margin: 8px 0; }
+
+        /* BUTTONS */
+        .buy {
+            background: #f97316; color: white; border: 0; padding: 12px 20px;
+            border-radius: 15px; font-weight: bold; cursor: pointer; width: 100%;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: background 0.2s;
+        }
+        .buy:hover { background: #ea580c; }
+
+        /* SUPPORT BUTTON (HEADER) */
+        .support-trigger {
+            cursor: pointer;
+            font-size: 15px;
+            background: #eff6ff;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-right: 10px;
+        }
+        .support-trigger:hover { background: #2563eb; color: white; }
+
+        /* SIDEBAR CART */
+        .cart-sidebar {
+            position: fixed; top: 0; right: -450px; width: 420px; height: 100%;
+            background: white; box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            z-index: 100; display: flex; flex-direction: column;
+            transition: right 0.3s ease-in-out;
+        }
+        .cart-sidebar.open { right: 0; }
+
+        .cart-header {
+            padding: 20px; border-bottom: 1px solid #e5e7eb;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .cart-header h2 { font-size: 20px; font-weight: bold; }
+        .close-cart { font-size: 24px; cursor: pointer; background: none; border: 0; color: #64748b; }
+
+        .cart-items { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; }
+        
+        .empty-cart-msg { margin: auto; text-align: center; padding: 20px; }
+        .empty-cart-icon { font-size: 64px; margin-bottom: 15px; display: block; }
+        .empty-cart-title { font-size: 20px; font-weight: bold; color: #1f2937; margin-bottom: 8px; }
+        .empty-cart-text { font-size: 14px; color: #64748b; margin-bottom: 20px; }
+
+        .cart-item {
+            display: flex; align-items: center; gap: 15px; margin-bottom: 20px;
+            position: relative; padding-bottom: 15px; border-bottom: 1px solid #f3f4f6;
+        }
+        .cart-item img { width: 60px; height: 60px; object-fit: contain; background: #f8fafc; border-radius: 8px; }
+        .item-details { flex: 1; }
+        .item-name { font-weight: bold; font-size: 15px; margin-bottom: 5px; }
+        .item-variant { font-size: 11px; color: #64748b; font-weight: bold; text-transform: uppercase; }
+        
+        .quantity-controls { display: flex; align-items: center; border: 1px solid #e5e7eb; border-radius: 6px; width: fit-content; margin-top: 5px; }
+        .qty-btn { background: none; border: 0; width: 28px; height: 28px; font-size: 16px; cursor: pointer; font-weight: bold; }
+        .qty-val { font-size: 14px; font-weight: bold; width: 30px; text-align: center; }
+
+        .item-price-delete { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; height: 60px; }
+        .delete-btn { background: none; border: 0; color: #9ca3af; cursor: pointer; font-size: 16px; }
+        .delete-btn:hover { color: #ef4444; }
+        .item-price { color: #f97316; font-weight: bold; font-size: 15px; }
+
+        .cart-footer { padding: 20px; border-top: 1px solid #e5e7eb; background: #fff; }
+        .subtotal-container { display: flex; justify-content: space-between; font-size: 16px; font-weight: bold; margin-bottom: 15px; }
+        .subtotal-price { color: #f97316; font-size: 18px; }
+        
+        .checkout-btn {
+            background: #2563eb; color: white; border: 0; width: 100%; padding: 15px;
+            border-radius: 10px; font-weight: bold; font-size: 16px; cursor: pointer;
+            text-align: center; display: block; text-decoration: none; transition: background 0.2s;
+        }
+        .checkout-btn:hover { background: #1d4ed8; }
+        .checkout-btn:disabled { background: #cbd5e1; color: #94a3b8; cursor: not-allowed; }
+
+        .cart-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); z-index: 90; display: none;
+        }
+        .cart-overlay.open { display: block; }
+
+        /* MODALS */
+        .payment-modal, .crypto-modal, .ticket-modal {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9);
+            width: 90%; max-width: 500px; background: white; border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15); z-index: 200; padding: 30px;
+            display: none; transition: all 0.3s ease-in-out; opacity: 0;
+        }
+        .payment-modal.open, .crypto-modal.open, .ticket-modal.open { display: block; transform: translate(-50%, -50%) scale(1); opacity: 1; }
+
+        /* Crypto modal: smaller card, its own coin list scrolls internally */
+        .crypto-modal { max-width: 380px; padding: 22px; }
+        
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-header h3 { font-size: 22px; font-weight: bold; }
+        .close-modal { background: none; border: 0; font-size: 22px; cursor: pointer; color: #64748b; }
+
+        .payment-summary { background: #f8fafc; padding: 15px; border-radius: 12px; margin-bottom: 20px; font-size: 15px; }
+        .payment-summary div { display: flex; justify-content: space-between; margin-bottom: 5px; }
+        .payment-summary .total-line { font-weight: bold; font-size: 17px; color: #f97316; border-top: 1px dashed #e2e8f0; padding-top: 5px; margin-top: 5px; }
+
+        .payment-options { display: flex; flex-direction: column; gap: 12px; }
+        .pay-option {
+            display: flex; align-items: center; gap: 15px; padding: 15px;
+            border: 2px solid #e2e8f0; border-radius: 16px; cursor: pointer;
+            transition: all 0.2s; font-weight: bold; font-size: 16px; background: #fff;
+        }
+        .pay-option:hover { border-color: #2563eb; background: #f0f7ff; }
+        .pay-option img { width: 35px; height: 35px; object-fit: contain; }
+        .pay-option .badge { margin-left: auto; background: #22c55e; color: white; font-size: 11px; padding: 4px 8px; border-radius: 10px; }
+
+        /* CRYPTO STYLES */
+        .crypto-list {
+            display: flex; flex-direction: column; gap: 10px; margin-top: 12px;
+            max-height: 260px; overflow-y: auto; padding: 4px 6px 4px 2px;
+        }
+        .crypto-list::-webkit-scrollbar { width: 6px; }
+        .crypto-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .crypto-list::-webkit-scrollbar-track { background: transparent; }
+        .crypto-card {
+            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px;
+            position: relative; overflow: hidden;
+        }
+        .crypto-pet-badge {
+            position: absolute; top: -8px; right: -8px; width: 26px; height: 26px;
+            background: #fff; border: 2px solid #f97316; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 13px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15); transform: rotate(12deg); z-index: 1;
+        }
+        .crypto-label { font-weight: bold; font-size: 13px; color: #2563eb; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+        .crypto-address-box { display: flex; gap: 6px; align-items: center; }
+        .crypto-address { background: #fff; border: 1px solid #cbd5e1; padding: 6px 8px; border-radius: 8px; font-size: 11px; font-family: monospace; overflow-x: auto; flex: 1; white-space: nowrap; }
+        .copy-btn { background: #f97316; color: white; border: 0; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: bold; cursor: pointer; }
+        .copy-btn:hover { background: #ea580c; }
+        .confirm-crypto-btn { background: #22c55e; color: white; border: 0; width: 100%; padding: 14px; border-radius: 12px; font-weight: bold; font-size: 16px; cursor: pointer; margin-top: 20px; }
+        .confirm-crypto-btn:hover { background: #16a34a; }
+
+        /* TICKET STYLES */
+        .ticket-body { display: flex; flex-direction: column; gap: 15px; margin-top: 10px; }
+        .ticket-input { width: 100%; padding: 12px 15px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 15px; outline: none; transition: border-color 0.2s; }
+        .ticket-input:focus { border-color: #2563eb; }
+        .ticket-label { font-weight: bold; font-size: 15px; color: #374151; }
+        .profile-link-card { background: #eff6ff; border: 1px dashed #2563eb; padding: 15px; border-radius: 12px; display: flex; flex-direction: column; gap: 5px; text-align: center; }
+        
+        .add-seller-btn {
+            background: #2563eb; color: white; text-decoration: none; padding: 10px 15px;
+            border-radius: 10px; font-weight: bold; font-size: 15px; display: inline-block; margin-top: 5px;
+        }
+
+        .submit-ticket-btn {
+            background: #22c55e; color: white; border: 0; width: 100%; padding: 14px;
+            border-radius: 12px; font-weight: bold; font-size: 16px; cursor: pointer;
+        }
+
+        /* LIVE CHAT SYSTEM BOX DESIGN */
+        .chat-widget {
+            display: flex; flex-direction: column; background: #fff; border: 1px solid #e2e8f0;
+            border-radius: 12px; height: 320px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .chat-messages { flex: 1; padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; background: #f8fafc; }
+        .chat-msg { max-width: 80%; padding: 8px 12px; border-radius: 12px; font-size: 14px; line-height: 1.4; word-break: break-word; }
+        .chat-msg.seller { background: #2563eb; color: white; align-self: flex-start; border-top-left-radius: 2px; }
+        .chat-msg.buyer { background: #e2e8f0; color: #111827; align-self: flex-end; border-top-right-radius: 2px; }
+        .chat-msg-time { font-size: 10px; margin-top: 4px; opacity: 0.7; text-align: right; }
+        .chat-input-area { display: flex; padding: 8px; border-top: 1px solid #e2e8f0; gap: 8px; background: #fff; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px;}
+        .chat-input-field { flex: 1; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; font-size: 14px; }
+        .chat-send-btn { background: #f97316; color: white; border: 0; padding: 0 16px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px; }
+
+        /* FLOATING BUYER CHAT WINDOW */
+        .buyer-chat-floating {
+            position: fixed; bottom: 20px; right: 20px; width: 400px; height: 580px; background: white;
+            border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); z-index: 1000;
+            display: none; flex-direction: column; border: 2px solid #2563eb; overflow: hidden;
+        }
+        .buyer-chat-header { background: #2563eb; color: white; padding: 12px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+        .buyer-chat-header-titles { display: flex; flex-direction: column; gap: 2px; }
+        .buyer-chat-type { font-size: 17px; font-weight: 900; line-height: 1.1; }
+        .buyer-chat-subtitle { font-size: 11px; font-weight: normal; opacity: 0.85; }
+
+        @media (max-width: 480px) {
+            .buyer-chat-floating { width: calc(100% - 20px); height: 75vh; right: 10px; bottom: 10px; }
+        }
+
+        /* ADMIN PANEL STYLES */
+        .admin-panel {
+            display: none;
+            background: #1e293b; color: white; padding: 30px 6%; margin-top: 60px;
+            border-top: 5px solid #f97316; box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
+        }
+        .admin-panel.unlocked { display: block; }
+        .admin-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #334155; padding-bottom: 15px; margin-bottom: 20px; }
+        .admin-header h2 { font-size: 24px; color: #f97316; display: flex; align-items: center; gap: 10px; }
+        .admin-badge { background: #ef4444; color: white; font-size: 12px; padding: 4px 10px; border-radius: 10px; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
+        
+        .deals-container { display: flex; flex-direction: column; gap: 15px; }
+        .no-deals { color: #94a3b8; text-align: center; padding: 20px; font-style: italic; }
+        
+        .deal-item {
+            background: #334155; border-radius: 16px; padding: 20px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px; border-left: 6px solid #22c55e;
+            position: relative;
+        }
+        .deal-item.support-ticket { border-left: 6px solid #a855f7; }
+        @media (max-width: 768px) { .deal-item { grid-template-columns: 1fr; } }
+        .deal-info-side { display: flex; flex-direction: column; gap: 12px; }
+        .deal-chat-side { display: flex; flex-direction: column; gap: 8px; }
+        .deal-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .deal-user { font-size: 16px; font-weight: bold; color: #38bdf8; }
+        .deal-status-badge { background: #22c55e; color: white; font-weight: bold; font-size: 12px; padding: 5px 12px; border-radius: 8px; text-transform: uppercase; }
+        .deal-type-badge { color: white; font-weight: bold; font-size: 12px; padding: 5px 12px; border-radius: 8px; text-transform: uppercase; }
+        .deal-type-badge.new-deal { background: #22c55e; }
+        .deal-type-badge.support-badge { background: #a855f7; }
+        .deal-type-badge.deal-chat-badge { background: #f97316; }
+        
+        .deal-pets { display: flex; flex-wrap: wrap; gap: 10px; background: #1e293b; padding: 12px; border-radius: 12px; max-height: 120px; overflow-y: auto; }
+        .deal-pet-card { display: flex; align-items: center; gap: 10px; background: #475569; padding: 6px 10px; border-radius: 8px; }
+        .deal-pet-card img { width: 35px; height: 35px; object-fit: contain; background: #334155; border-radius: 6px; }
+        .deal-pet-info { display: flex; flex-direction: column; }
+        .deal-pet-name { font-size: 12px; font-weight: bold; }
+        .deal-pet-meta { font-size: 10px; color: #cbd5e1; }
+        .support-note { background: #1e293b; padding: 12px; border-radius: 12px; font-size: 13px; color: #cbd5e1; font-style: italic; }
+        
+        .deal-footer { display: flex; justify-content: space-between; align-items: center; font-size: 14px; border-top: 1px dashed #475569; padding-top: 10px; margin-top: auto; }
+        .deal-total { font-weight: bold; color: #f97316; font-size: 16px; }
+        .clear-deal-btn { background: #ef4444; color: white; border: 0; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold; }
+        .clear-deal-btn:hover { background: #dc2626; }
+
+        footer { background: #111827; color: white; padding: 30px; text-align: center; }
+
+        /* SIDE NAV BAR */
+        .side-nav {
+            position: fixed;
+            top: 50%;
+            left: 16px;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 20;
+            background: white;
+            padding: 10px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        .side-nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            width: 66px;
+            padding: 10px 4px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            background: #f3f4f6;
+            color: #374151;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.15s, background 0.15s, border-color 0.15s, color 0.15s;
+        }
+        .side-nav-btn .side-nav-icon { font-size: 20px; }
+        .side-nav-btn img.side-nav-icon { width: 22px; height: 22px; object-fit: contain; }
+        .side-nav-btn:hover { transform: scale(1.08); border-color: #2563eb; color: #2563eb; }
+        .side-nav-btn.active { background: #2563eb; color: white; }
+        .side-nav-btn.support-side-btn:hover { border-color: #f97316; color: #f97316; }
+
+        /* CUSTOM BLOXSTAR ALERT (replaces the native browser alert()) */
+        .bx-alert-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.55); z-index: 500; display: none;
+            align-items: center; justify-content: center;
+        }
+        .bx-alert-overlay.open { display: flex; }
+        .bx-alert-box {
+            background: #fff; border-radius: 22px; padding: 30px; width: 90%; max-width: 380px;
+            text-align: center; box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+            transform: scale(0.9); opacity: 0; transition: all 0.2s ease-in-out;
+            border-top: 6px solid #2563eb;
+        }
+        .bx-alert-overlay.open .bx-alert-box { transform: scale(1); opacity: 1; }
+        .bx-alert-icon { font-size: 42px; margin-bottom: 8px; }
+        .bx-alert-brand { font-size: 13px; font-weight: 900; letter-spacing: 1px; color: #2563eb; text-transform: uppercase; margin-bottom: 6px; }
+        .bx-alert-text { font-size: 16px; color: #111827; font-weight: bold; margin-bottom: 22px; line-height: 1.4; }
+        .bx-alert-btn {
+            background: #2563eb; color: white; border: 0; padding: 12px 32px; border-radius: 14px;
+            font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s;
+        }
+        .bx-alert-btn:hover { background: #1d4ed8; }
+
+        @media (max-width: 900px) {
+            .side-nav { left: 6px; padding: 6px; gap: 6px; }
+            .side-nav-btn { width: 50px; padding: 8px 2px; font-size: 9px; }
+            .side-nav-btn .side-nav-icon { font-size: 16px; }
+            .side-nav-btn img.side-nav-icon { width: 18px; height: 18px; }
+        }
+    </style>
+</head>
+<link rel="icon" href="https://img.icons8.com/color/48/star--v1.png" type="image/png">
+<body>
+
+    <header>
+        <div class="logo" ondblclick="attemptAdminLogin()" title=""><svg class="logo-star" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5 L14.9 8.9 L21.9 9.8 L16.8 14.5 L18.1 21.4 L12 18 L5.9 21.4 L7.2 14.5 L2.1 9.8 L9.1 8.9 Z" fill="#FBBF24" stroke="#D97706" stroke-width="0.8" stroke-linejoin="round"/></svg>BLOX<span>STAR</span></div>
+        <nav>
+            <a href="#" onclick="setCategory('all'); return false;">Home</a>
+            <a href="#" onclick="setCategory('pet'); return false;">Pets</a>
+            <a href="#" onclick="setCategory('wear'); return false;">Pet Wear</a>
+            <a href="#" onclick="setCategory('potion'); return false;">Potions</a>
+        </nav>
+        <div style="display:flex; align-items:center;">
+            <div class="support-trigger" onclick="toggleSupportModal(true)">🛟 Support</div>
+            <div class="cart-trigger" onclick="toggleCart(true)">🛒 <span id="cart-count">0</span></div>
+        </div>
+    </header>
+
+    <!-- SIDE NAV BAR -->
+    <div class="side-nav" id="side-nav">
+        <button class="side-nav-btn active" data-cat="all" onclick="setCategoryFromSide('all', this)">
+            <img class="side-nav-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYgZEcO4Jrs2Y92dZrYBOOJYKtZIZmCve7APpsppdVUw&s=10" alt=""> Home
+        </button>
+        <button class="side-nav-btn" data-cat="pet" onclick="setCategoryFromSide('pet', this)">
+            <img class="side-nav-icon" src="https://amvgg.com/items/Dog.webp" alt=""> Pets
+        </button>
+        <button class="side-nav-btn" data-cat="cute" onclick="setCategoryFromSide('cute', this)">
+            <img class="side-nav-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIq2EfOHQfNkNVrCTxSPbImvdzqegVzKI011PEFKnzmg&s=10" alt=""> Cute Pets
+        </button>
+        <button class="side-nav-btn" data-cat="wear" onclick="setCategoryFromSide('wear', this)">
+            <img class="side-nav-icon" src="https://amvgg.com/items/Unicorn%20Horn.webp" alt=""> Pet Wear
+        </button>
+        <button class="side-nav-btn" data-cat="all" onclick="setCategoryFromSide('all', this)">
+            <span class="side-nav-icon">🌟</span> All
+        </button>
+        <button class="side-nav-btn support-side-btn" onclick="openDealChatSide()">
+            <img class="side-nav-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRM5Gk6Pt5otJPkWfXl2JTxKAxw2ILaJfL3hH_J7sGlzA&s=10" alt=""> Deal Chat
+        </button>
+        <button class="side-nav-btn support-side-btn" onclick="toggleSupportModal(true)">
+            <img class="side-nav-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThfX3VPQ7zAqC1zQazHBNBfunmxpDepHbpLAGdOOCUsA&s=10" alt=""> Chat Support
+        </button>
+    </div>
+
+    <section class="slider">
+        <div class="slide active">
+            <img src="https://media.discordapp.net/attachments/1527025763189260288/1528033668373676153/ffc33e74-8591-4368-ad72-7ce2d17698cd.png?ex=6a5cd3c0&is=6a5b8240&hm=e125b0fc5ce302f9127e3d61de16a8c687cd907b34469baf3e808cbb091993b2&=&format=webp&quality=lossless&width=1280&height=164" alt="Banner 1">
+        </div>
+        <div class="slide">
+            <img src="https://media.discordapp.net/attachments/1527025763189260288/1528033667392208968/8de230ec-a89c-46dd-b961-bf1b2854f019.png?ex=6a5cd3bf&is=6a5b823f&hm=f9b45120f2ed86bebc329601741dc3a97dc814bba8626cbd494a9a6f5ce331b2&=&format=webp&quality=lossless&width=1280&height=164" alt="Banner 2">
+        </div>
+        <button class="prev" onclick="moveSlide(-1)">❮</button>
+        <button class="next" onclick="moveSlide(1)">❯</button>
+    </section>
+
+    <div class="hero">
+        <h1>BloxStar! ⭐</h1>
+        <p>Premium Adopt Me Marketplace</p>
+    </div>
+
+    <div class="controls">
+        <input id="search" class="search-box" type="text" placeholder="🔍 Search among all your pets...">
+        <div class="cat-tabs" id="cat-tabs">
+            <button class="cat-tab active" data-cat="all" onclick="setCategory('all')">🌟 All</button>
+            <button class="cat-tab" data-cat="pet" onclick="setCategory('pet')"><img class="tab-icon" src="https://amvgg.com/items/Dog.webp" alt=""> Pets</button>
+            <button class="cat-tab" data-cat="cute" onclick="setCategory('cute')"><img class="tab-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIq2EfOHQfNkNVrCTxSPbImvdzqegVzKI011PEFKnzmg&s=10" alt=""> Cute Pets</button>
+            <button class="cat-tab" data-cat="wear" onclick="setCategory('wear')"><img class="tab-icon" src="https://amvgg.com/items/Unicorn%20Horn.webp" alt=""> Pet Wear</button>
+            <button class="cat-tab" data-cat="potion" onclick="setCategory('potion')"><img class="tab-icon" src="https://amvgg.com/items/Ride-A-Pet%20Potion.webp" alt=""> Potions</button>
+        </div>
+        <div class="tier-tabs" id="tier-tabs">
+            <button class="tier-tab active" data-tier="all" onclick="setTier('all')">✨ All Tiers</button>
+            <button class="tier-tab" data-tier="high" onclick="setTier('high')"><img class="tab-icon" src="https://amvgg.com/items/Bat%20Dragon.webp" alt=""> High Tier</button>
+            <button class="tier-tab" data-tier="mid" onclick="setTier('mid')"><img class="tab-icon" src="https://amvgg.com/items/Turtle.webp" alt=""> Mid Tier</button>
+            <button class="tier-tab" data-tier="low" onclick="setTier('low')"><img class="tab-icon" src="https://amvgg.com/items/Pink%20Cat.webp" alt=""> Low Tier</button>
+        </div>
+    </div>
+
+    <div class="products" id="products"></div>
+
+    <div class="cart-overlay" id="cart-overlay" onclick="closeAllPanels()"></div>
+    
+    <!-- SIDEBAR CART -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="close-cart" onclick="toggleCart(false)">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="subtotal-container">
+                <span id="subtotal-label">Subtotal (0 items)</span>
+                <span class="subtotal-price" id="cart-subtotal">$0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkout-main-btn" onclick="openPaymentModal()" disabled>Checkout →</button>
+        </div>
+    </div>
+
+    <!-- PAYMENT SELECTION MODAL -->
+    <div class="payment-modal" id="payment-modal">
+        <div class="modal-header">
+            <h3>Select Payment Method</h3>
+            <button class="close-modal" onclick="togglePaymentModal(false)">✕</button>
+        </div>
+        <div class="payment-summary">
+            <div><span>Items Count:</span><span id="modal-items-qty">0</span></div>
+            <div class="total-line"><span>Total To Pay:</span><span id="modal-total-price">$0.00</span></div>
+        </div>
+        <div class="payment-options">
+            <div class="pay-option" onclick="openPaymentSupportTicket('PayPal')">
+                <img src="https://img.icons8.com/color/48/paypal.png" alt="PayPal">
+                <span>PayPal</span>
+                <span class="badge">Support Ticket</span>
+            </div>
+            <div class="pay-option" onclick="openCryptoAddress('ltc')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/LTC-400.png/1280px-LTC-400.png" alt="LTC">
+                <span>LTC (Litecoin)</span>
+                <span class="badge">10% Disc</span>
+            </div>
+            <div class="pay-option" onclick="openCryptoAddress('usdt')">
+                <img src="https://img.icons8.com/color/48/tether.png" alt="USDT">
+                <span>USDT (BEP20)</span>
+                <span class="badge">10% Disc</span>
+            </div>
+            <div class="pay-option" onclick="openCryptoAddress('sol')">
+                <img src="https://upload.wikimedia.org/wikipedia/en/b/b9/Solana_logo.png" alt="SOL">
+                <span>SOL (Solana)</span>
+                <span class="badge">10% Disc</span>
+            </div>
+            <div class="pay-option" onclick="openCryptoAddress('eth')">
+                <img src="https://img.icons8.com/color/48/ethereum.png" alt="ETH">
+                <span>ETH (Ethereum)</span>
+                <span class="badge">10% Disc</span>
+            </div>
+            <div class="pay-option" onclick="openCryptoAddress('xrp')">
+                <img src="https://img.icons8.com/color/48/xrp.png" alt="XRP">
+                <span>XRP (Ripple)</span>
+                <span class="badge">10% Disc</span>
+            </div>
+            <div class="pay-option" onclick="openCryptoAddress('btc')">
+                <img src="https://img.icons8.com/color/48/bitcoin.png" alt="BTC">
+                <span>BTC (Bitcoin)</span>
+                <span class="badge">10% Disc</span>
+            </div>
+            <div class="pay-option" onclick="openPaymentSupportTicket('Other Coins (Crypto)')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMReePMc9G7GdiQSFhpZ3QDaz-xw4IU9_ea-K0xs6TwA&s=10" alt="Other">
+                <span>Other Coin</span>
+                <span class="badge">Support Ticket</span>
+            </div>
+            <div class="pay-option" onclick="openPaymentSupportTicket('Credit Card')">
+                <img src="https://img.icons8.com/fluency/48/visa.png" alt="Visa">
+                <span>Credit / Debit Card</span>
+                <span class="badge">Support Ticket</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CRYPTO DETAILS MODAL — shows just the one currency the buyer picked -->
+    <div class="crypto-modal" id="crypto-modal">
+        <div class="modal-header">
+            <h3>Crypto Payment (10% Discount)</h3>
+            <button class="close-modal" onclick="toggleCryptoModal(false)">✕</button>
+        </div>
+        <div class="payment-summary">
+            <div class="total-line"><span>Total After Discount:</span><span id="crypto-total-price">$0.00</span></div>
+        </div>
+
+        <div class="crypto-card">
+            <div class="crypto-label" id="crypto-modal-label">🪙 LTC (Litecoin)</div>
+            <div class="crypto-address-box">
+                <div class="crypto-address" id="crypto-modal-addr">LKikm2Zm1mSwhEYdB7QA6oWd6EkbCHqfhV</div>
+                <button class="copy-btn" onclick="copyText('crypto-modal-addr')">Copy</button>
+            </div>
+        </div>
+
+        <button class="confirm-crypto-btn" onclick="openTicketModal('Crypto')">I Have Paid →</button>
+    </div>
+
+    <!-- ROBLOX USERNAME TICKET MODAL -->
+    <div class="ticket-modal" id="ticket-modal">
+        <div class="modal-header">
+            <h3>🎫 Order Ticket</h3>
+            <button class="close-modal" onclick="toggleTicketModal(false)">✕</button>
+        </div>
+        <div class="ticket-body">
+            <div class="ticket-label">Enter your Roblox Username:</div>
+            <input type="text" id="roblox-username" class="ticket-input" placeholder="e.g. Player123" required>
+            
+            <div class="ticket-label">My Roblox Profile (Seller):</div>
+            <div class="profile-link-card">
+                <span style="font-size: 12px; color: #64748b; font-weight: bold;">Click to add or check profile:</span>
+                <a href="https://www.roblox.com/users/7378370229/profile" target="_blank" class="add-seller-btn">Add Seller</a>
+            </div>
+            
+            <button class="submit-ticket-btn" onclick="submitTicket()">Submit Ticket & Complete →</button>
+        </div>
+    </div>
+
+    <!-- SUPPORT MODAL -->
+    <div class="ticket-modal" id="support-modal">
+        <div class="modal-header">
+            <h3>🛟 Support</h3>
+            <button class="close-modal" onclick="toggleSupportModal(false)">✕</button>
+        </div>
+        <div class="ticket-body">
+            <div class="ticket-label">If u want to contact support, open a ticket.</div>
+            <button class="submit-ticket-btn" onclick="openSupportTicket()">Open Ticket →</button>
+        </div>
+    </div>
+
+    <!-- DEAL CHAT MODAL (start a direct trade chat with the seller, no cart needed) -->
+    <div class="ticket-modal" id="deal-chat-modal">
+        <div class="modal-header">
+            <h3>🤝 Deal Chat</h3>
+            <button class="close-modal" onclick="toggleDealChatModal(false)">✕</button>
+        </div>
+        <div class="ticket-body">
+            <div class="ticket-label">Roblox Username</div>
+            <input type="text" id="deal-chat-username" class="ticket-input" placeholder="Your Roblox username">
+            <div class="ticket-label">Want to make a deal? Start a chat with us directly.</div>
+            <button class="submit-ticket-btn" onclick="openDealChat()">Start Deal Chat →</button>
+        </div>
+    </div>
+
+    <!-- FLOATING CHAT WINDOW FOR BUYER -->
+    <div class="buyer-chat-floating" id="buyer-chat-window">
+        <div class="buyer-chat-header">
+            <div class="buyer-chat-header-titles">
+                <span class="buyer-chat-type" id="buyer-chat-type">🆕 New Deal</span>
+                <span class="buyer-chat-subtitle">💬 Live Order Support</span>
+            </div>
+            <button onclick="document.getElementById('buyer-chat-window').style.display='none'" style="background:none; border:0; color:white; cursor:pointer; font-size:16px;">✕</button>
+        </div>
+        <div class="chat-messages" id="buyer-chat-messages"></div>
+        <div class="chat-input-area">
+            <input type="text" id="buyer-chat-input" class="chat-input-field" placeholder="Type a message to seller..." onkeypress="if(event.key==='Enter'){ event.preventDefault(); sendChatMessage('buyer'); }">
+            <button class="chat-send-btn" onclick="sendChatMessage('buyer')">Send</button>
+        </div>
+    </div>
+
+    <!-- CUSTOM BLOXSTAR ALERT MODAL (replaces the native browser alert()) -->
+    <div class="bx-alert-overlay" id="bx-alert-overlay">
+        <div class="bx-alert-box">
+            <div class="bx-alert-icon" id="bx-alert-icon">😅</div>
+            <div class="bx-alert-brand">BloxStar!⭐</div>
+            <div class="bx-alert-text" id="bx-alert-text"></div>
+            <button class="bx-alert-btn" onclick="closeBxAlert()">OK</button>
+        </div>
+    </div>
+
+    <!-- ADMIN SYSTEM PANEL -->
+    <section class="admin-panel" id="admin-panel">
+        <div class="admin-header">
+            <h2>⚙️ Admin Control Panel</h2>
+            <span class="admin-badge" id="admin-deal-count">0 Live Deals</span>
+        </div>
+        <div class="deals-container" id="admin-deals-list">
+            <div class="no-deals">No incoming deals yet. Waiting for buyers... 💤</div>
+        </div>
+    </section>
+
+    <!-- STORE INFO BANNER -->
+    <section class="store-info-banner">
+        <div class="sib-title">BloxStar <span class="sib-star">⭐</span></div>
+        <p class="sib-subtitle">Premium Adopt Me marketplace</p>
+
+        <div class="sib-box">
+            <p>New Roblox store — currently awaiting Trustpilot verification. This is on its way soon.</p>
+            <p>More payment methods coming in the future. All deals are handled directly with the owner.</p>
+        </div>
+
+        <div class="sib-box sib-contact">
+            <p class="sib-contact-label">Contact the owner</p>
+            <div class="sib-contact-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a8fa3" stroke-width="1.8"><path d="M20.3 4.3a18.6 18.6 0 0 0-4.6-1.4l-.2.4a13 13 0 0 1 4 2l-1.3-.6a15.7 15.7 0 0 0-12.4 0L4.5 5l4-2-.2-.4a18.6 18.6 0 0 0-4.6 1.4C1.6 8 1 11.6 1.2 15.1a18.7 18.7 0 0 0 5.6 2.8l.7-1.2a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 11.8 0l.5.4a12 12 0 0 1-1.9.9l.7 1.2a18.6 18.6 0 0 0 5.6-2.8c.3-4.1-.7-7.6-2.5-10.8ZM8.5 13c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7 1.5.8 1.5 1.7-.7 1.7-1.5 1.7Zm7 0c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7 1.5.8 1.5 1.7-.7 1.7-1.5 1.7Z"/></svg>
+                <span>foggmagic</span>
+            </div>
+            <div class="sib-contact-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a8fa3" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+                <span>mazenhaleem908@gmail.com</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>BloxStar! ⭐</h2>
+        <p>Premium Adopt Me Marketplace</p>
+    </footer>
+
+    <!-- FIREBASE (compat build — works with plain <script> tags, no bundler needed) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script>
+        // SLIDER CONTROL
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        function moveSlide(direction) {
+            if (slides.length === 0) return;
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + direction + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        setInterval(() => moveSlide(1), 5000);
+
+        // CUSTOM BLOXSTAR ALERT — replaces the native browser alert() everywhere
+        // in this file so buyers only ever see a message styled like the rest
+        // of the site (never the plain "This page says" browser dialog).
+        function showBxAlert(message, icon) {
+            document.getElementById('bx-alert-text').innerText = message;
+            document.getElementById('bx-alert-icon').innerText = icon || '💬';
+            document.getElementById('bx-alert-overlay').classList.add('open');
+        }
+        function closeBxAlert() {
+            document.getElementById('bx-alert-overlay').classList.remove('open');
+        }
+
+        // ADMIN PANEL ACCESS (double-click the logo to open the login prompt)
+        // NOTE: this is a client-side password check only — anyone who views the
+        // page source can find ADMIN_PASSWORD. For real privacy this needs a
+        // server-side login; change the password below to your own.
+        const ADMIN_PASSWORD = "MaZeN2012.123HeRe";
+        function attemptAdminLogin() {
+            const panel = document.getElementById('admin-panel');
+            if (panel.classList.contains('unlocked')) return; // already open
+            const entered = prompt("🔒 Admin password:");
+            if (entered === null) return;
+            if (entered === ADMIN_PASSWORD) {
+                panel.classList.add('unlocked');
+                sessionStorage.setItem('bloxstarAdmin', '1');
+                panel.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                showBxAlert("Wrong password.", "🔒");
+            }
+        }
+        // Stay unlocked while this browser tab session is open
+        if (sessionStorage.getItem('bloxstarAdmin') === '1') {
+            document.getElementById('admin-panel').classList.add('unlocked');
+        }
+
+        // DATABASE GENERATION
+        function getElvebreddImage(name) {
+            return `https://elvebredd.com/images/pets/${encodeURIComponent(name)}.png?dpl=20260712-155315`;
+        }
+
+        // FULL ADOPT ME PET LIST (sorted from most to least valuable, StarPets-style)
+        const rawPetNames = [
+            'Bat Dragon',
+            'Shadow Dragon',
+            'Giraffe',
+            'Frost Dragon',
+            'Owl',
+            'Parrot',
+            'Crow',
+            'Balloon Unicorn',
+            'Giant Panda',
+            'African Wild Dog',
+            'Cryptid',
+            'Haetae',
+            'Blazing Lion',
+            'Evil Unicorn',
+            'Orchid Butterfly',
+            'Hedgehog',
+            'Diamond Butterfly',
+            'Dalmatian',
+            'Jekyll Hydra',
+            'Arctic Reindeer',
+            'Undead Jousting Horse',
+            'Mini Pig',
+            'Hot Doggo',
+            'Cow',
+            'Goose',
+            'Mermicorn',
+            'Pelican',
+            'Strawberry Shortcake Bat Dragon',
+            'Chocolate Chip Bat Dragon',
+            'Cabbit',
+            'Peppermint Penguin',
+            'Sugar Glider',
+            'Monkey King',
+            'Turtle',
+            'Werewolf',
+            'Siamese Cat',
+            'Flamingo',
+            'Kangaroo',
+            'Grim Dragon',
+            'Caterpillar',
+            'Tortoiseshell Guinea Pig',
+            'Candyfloss Chick',
+            'Albino Monkey',
+            'Elephant',
+            'Alpaca',
+            'Fairy Bat Dragon',
+            'Bush Elephant',
+            'Crocodile',
+            'Shark Puppy',
+            'Frost Unicorn',
+            'Lion',
+            'Border Collie',
+            'Winged Tiger',
+            'Blue Dog',
+            'Candicorn',
+            'Moonbeam Peacock',
+            'Sea Slug',
+            'Vampire Dragon',
+            'Jellyfish',
+            'Emperor Gorilla',
+            'Munchkin Cat',
+            'Pirate Ghost Capuchin Monkey',
+            'Irish Water Spaniel',
+            'Lion Cub',
+            'Pig',
+            'Goat',
+            'Cupid Dragon',
+            'Royal Mistletroll',
+            'Black-Chested Pheasant',
+            'Many Mackerel',
+            'Field Mouse',
+            'Owlbear',
+            'Velocirooster',
+            'Frostbite Bear',
+            'Arctic Fox',
+            'Phantom Dragon',
+            'Strawberry Penguin',
+            'Sugar Axolotl',
+            'Pink Cat',
+            'Papa Moose',
+            'Shrew',
+            'Zombie Buffalo',
+            'Bald Eagle',
+            'Tio De Nadal',
+            'Mechapup',
+            'Nessie',
+            'Sheeeeep',
+            'Tortuga de la Isla',
+            'Giant Anteater',
+            'Frost Fury',
+            'Red Dutch Guinea Pig',
+            'Meerkat',
+            'Fallow Deer',
+            'Lava Dragon',
+            'Hare',
+            'Pineapple Owl',
+            'Puffin',
+            'Sakura Spirit',
+            'Aestus',
+            'Solaris',
+            'Diamond Amazon',
+            'Ring-tailed Lemur',
+            'Hyena',
+            'Moose Calf',
+            'Caelum Cervi',
+            'Honey Badger',
+            'Silverback Gorilla',
+            'Midnight Dragon',
+            'Brown Bear',
+            'Polar Bear',
+            'Glacier Moth',
+            'Arctic Dusk Dragon',
+            'Aurora Fox',
+            'Halloween White Ghost Dragon',
+            'Glacier Kitsune',
+            'Groundhog',
+            'Happy Clam',
+            'Alley Cat',
+            'Platypus',
+            'Tri-horned Treehopper',
+            'Rose Dragon',
+            'Purple Butterfly',
+            'Dragonfruit Fox',
+            'Dancing Dragon',
+            'Glormy Leo',
+            'Christmas Pudding Pup',
+            'Giant Gold Scarab',
+            'Latte Kitsune',
+            'Jousting Horse',
+            'Diamond Hummingbird',
+            'Kookaburra',
+            'Diamond Albatross',
+            'Hero Gibbon',
+            'Corn Doggo',
+            'Wood Pigeon',
+            'Slime',
+            'Flaming Fox',
+            'Diamond Hamster',
+            'Lavender Dragon',
+            'Dango Penguins',
+            'Majestic Pony',
+            'Skele-Rex',
+            'Llama',
+            'Turkey',
+            'Golden Chow-Chow',
+            'Tree Kangaroo',
+            'Diamond Ladybug',
+            'Golden Penguin',
+            'Peahen',
+            'Sushi Penguin',
+            'Cheetah',
+            'Frost Phoenix',
+            'Mule',
+            'Diamond King Penguin',
+            'Husky',
+            'Ice Golem',
+            'Ice Cream Hermit Crab',
+            'Glormy Hound',
+            'Albino Gorilla',
+            'Swan',
+            'German Shepherd',
+            'Candy Hare',
+            'Ram',
+            'Ice Wolf',
+            'Lamb',
+            'Gaelic Fae',
+            'S\'mores Raccoon',
+            'Scorching Kaijunior',
+            'Queen Bee',
+            'Ninja Monkey',
+            'Chocolate Dutch Guinea Pig',
+            'Prismatic Butterfly',
+            'Moonbeam Butterfly',
+            'Yule Log Dog',
+            'Naughty Mistletroll',
+            'Green Butterfly',
+            'Leviathan',
+            'Rainbow Dragon',
+            'Leopard Shark',
+            'Royal Corgi',
+            'Vanilla Penguin',
+            'Wild Boar',
+            'Rhino',
+            'Capybara',
+            'Cerberus',
+            'Chicken',
+            'Capricorn',
+            'Shark',
+            'Golden Rat',
+            'Dodo',
+            'Silly Duck',
+            'Harp Seal',
+            'Phoenix',
+            '2D Kitty',
+            'Apple Owl',
+            'Astronaut Gorilla',
+            'Black Panther',
+            'T-Rex',
+            'Violet Butterfly',
+            'Peach Owl',
+            'Snowball Pet',
+            'Mini Schnauzer',
+            'Snow Monkey',
+            'Golden Walrus',
+            'Goldhorn',
+            'French Bulldog',
+            'Firefly',
+            'Volcanic Rhino',
+            'Axolotl',
+            'Princess Capuchin Monkey',
+            'Chef Gorilla',
+            'Reindeer',
+            'Kelp Captain',
+            'Peacock',
+            'Octopus',
+            'Gargoyle',
+            'Royal Capuchin Monkey',
+            'Pirate Hermit Crab',
+            'Ghost Bunny',
+            'Golden Hamster',
+            'Binturong',
+            'Naga Dragon',
+            'White Sand Dollar',
+            'Red Sand Dollar',
+            'Kiwi',
+            'Karate Gorilla',
+            'Snow Owl',
+            'Golden Ladybug',
+            'Ghost Dog',
+            'Evil Rock',
+            'Drake',
+            'Toy Monkey',
+            'Yeti',
+            'Horse',
+            'English Sheepdog',
+            'Panda',
+            'Dimorphodon',
+            'Lava Wolf',
+            'Gilded Snake',
+            'Winged Horse',
+            'Cuddly Candle',
+            'Golden Hummingbird',
+            'Shetland Pony Light Brown',
+            'Burger Bear',
+            'Golden King Penguin',
+            'Scarebear',
+            'Spinosaurus',
+            'Cactus Friend',
+            'Orange Butterfly',
+            'White Amazon',
+            'Black Widow',
+            'Hippogriff',
+            'Kitsune',
+            'Chimera',
+            'Priceless Shrimp',
+            'Zombie Wolf',
+            'Ice Moth Dragon',
+            'Puffer Fish',
+            'Mushroom Friend',
+            'Criosphinx',
+            'Pupcake',
+            'Shadow Dragon Ducky',
+            'Bunny Swirl',
+            'Pretty Pony',
+            'Business Monkey',
+            'Golden Albatross',
+            'Green-Chested Pheasant',
+            'Hawk',
+            'King Bee',
+            'Black Springer Spaniel',
+            'Nautilus',
+            'Billy Goat',
+            'Flaming Zebra',
+            'Maneki-Neko',
+            'Influencer Gibbon',
+            'Unicorn',
+            'Guardian Lion',
+            'Dire Stag',
+            'Brown Springer Spaniel',
+            'Lynx',
+            'Sunrise Duckling',
+            'Merry Mistletroll',
+            'Ranger Beaver',
+            'Winter Buck',
+            'Great Pyrenees',
+            'Mecha Meow',
+            'Fleur De Ice',
+            'Wooly Rhino',
+            'Chocolate Chow-Chow',
+            'Black Chow-Chow',
+            'Super Saru',
+            'Mirai Moth',
+            'Squid',
+            'Chameleon',
+            'Happy Duckling',
+            'Evil Chick',
+            'Baku',
+            'Robo Dog',
+            'Berry Cool Cube',
+            'Coconut Friend',
+            'Mr Whiskerpips',
+            'Sunglider',
+            'Pumpkin Friend',
+            'Water Rabbit',
+            'Primal Kaijunior',
+            'Royal Palace Spaniel',
+            'Slimingo',
+            'Cobra',
+            'Scarecrow Crow',
+            'Halloween Golden Mummy Cat',
+            'Shiver Wolf',
+            'Nightmare Owl',
+            'Vermilion Butterfly',
+            'Seabed Creeper',
+            'Frostbite Cub',
+            'Dimension Drifter',
+            'Fire Mare',
+            'Striped Eggy',
+            'Leopard Cat',
+            'Villain Gibbon',
+            'Blue Betta Fish',
+            'Griffin',
+            'Glormy Crab',
+            'Snowball Pug',
+            'Flower Power Duckling',
+            'Irish Elk',
+            'Kraken',
+            'Space Whale',
+            'Quokka',
+            'Rosy Maple Moth',
+            'Emberlight',
+            'Kage Crow',
+            'Giant Blue Scarab',
+            'Kitty Bat',
+            'Albino Bat',
+            'Frog',
+            'Koala',
+            'Lunar Moon Bear',
+            'Headless Horse',
+            'Hamster',
+            'Wolf',
+            'Clementine Owl',
+            'Love Bird',
+            'Halloween Evil Dachshund',
+            'Subzero Scorpion',
+            'Chick',
+            'Blue Ringed Octopus',
+            'Ash Zebra',
+            'Pudding Cat',
+            'Peachick',
+            'Frostclaw',
+            'Rooster',
+            'Highland Cow',
+            'Moon Rabbit',
+            'Candy Cane Snail',
+            'Momma Moose',
+            'Seafoam Butterfly',
+            'Evil Basilisk',
+            'Evil Chickatrice',
+            'Angus Bull',
+            'Sweetheart Rat',
+            'Indian Flying Fox',
+            'Green Amazon',
+            'Gecko',
+            'Diamond Unicorn',
+            'Black Macaque',
+            'Chipmunk',
+            'Penguin',
+            'Partridge',
+            'Moonlight Moth',
+            'St Bernard',
+            'Tasmanian Devil',
+            'Giant Black Scarab',
+            'Cow Calf',
+            'Lunar Gold Tiger',
+            'Diamond Dragon',
+            'Bauble Buddies',
+            'Musk Ox',
+            'Peregrine Falcon',
+            'Hummingbird',
+            'Gingerbread Reindeer',
+            'Red Squirrel',
+            'Hippo',
+            'Dracula Parrot',
+            'Amami Rabbit',
+            'Golden Tortoise Beetle',
+            'Dylan',
+            'River',
+            'Pistachio',
+            'Golden Jaguar',
+            'Tarsier',
+            'Ghostly Cat',
+            'Toasty Red Panda',
+            'Inmate Capuchin Monkey',
+            'Ringmaster Gibbon',
+            'Preppy Capuchin Monkey',
+            'Scarecrow Cat',
+            'Sprout Snail',
+            'Strawberry Shortcake Ducky',
+            'Winter Doe',
+            'Elasmosaurus',
+            'Clownfish',
+            'Singularity Beetle',
+            'Starhopper',
+            'Puptune',
+            'Singularity Pisces',
+            'Gingerbread Hare',
+            'Shetland Pony White',
+            'Halloween White Skeleton Dog',
+            'Snowy Mammoth',
+            'Frozen Penguin',
+            'King Penguin',
+            'Eggnog Dog',
+            'Brown-Chested Pheasant',
+            'Castle Hermit Crab',
+            'Grave Owl',
+            'Glormy Dolphin',
+            'Choco Penguin',
+            'Magma Moose',
+            'Golden Unicorn',
+            'Rat',
+            'Ladybug',
+            'Sabertooth',
+            'Glyptodon',
+            'Manta Ray',
+            'Longhorn Cow',
+            'Icy Porcupine',
+            'Water Moon Bear',
+            'Praying Mantis',
+            'Feesh',
+            'Kappakid',
+            'Rice Cake Rabbit',
+            'Mecha R4BBIT',
+            'Burning Bunny',
+            'Metal Ox',
+            'Toy Poodle',
+            'Seagull',
+            'Diamond Griffin',
+            'Raccoon',
+            'Goldfish',
+            'Koi Carp',
+            'Officer Gibbon',
+            'Firefighter Gibbon',
+            'Magma Snail',
+            'Golden Dragon',
+            'Punk Pony',
+            'Undead Elk',
+            'Maine Coon',
+            'Canadian Goose',
+            'Robin',
+            'Sloth',
+            'Basilisk',
+            'Emperor Shrimp',
+            'Monkey',
+            'Deinonychus',
+            'Kelp Hunter',
+            'Blossom Snake',
+            'Nutcracker Squirrel',
+            'Therapy Dog',
+            'Prism Snake',
+            'Albatross',
+            'Nebula Snake',
+            'Ermine',
+            'Halloween White Mummy Cat',
+            'Clover Cow',
+            'Steppe Lion',
+            'Gingerbread Mouse',
+            'Snow Leopard',
+            'Summer Walrus',
+            'Skunk',
+            'Tan Chow-Chow',
+            'Vulture',
+            'Roadrunner',
+            'Deathstalker Scorpion',
+            'Ghost Chick',
+            'Scarlet Butterfly',
+            'Dire Wolf',
+            'Fanghorn Tortoise',
+            'Chilling Spider',
+            'The Black Dog',
+            'Wildfire Hawk',
+            'Diamond Mahi Mahi',
+            'Komodo Dragon',
+            'Red Crowned Crane',
+            'Spider Crab',
+            'Trapdoor Snail',
+            'Pink Betta Fish',
+            'Dark Choccybunny',
+            'Easter Bunny',
+            'Golden Griffin',
+            'Pine Marten',
+            'Red Fox',
+            'Christmas Spirit',
+            'Cold Cube',
+            'Australian Kelpie',
+            'Emu',
+            'Bee',
+            'Bat',
+            'Stegosaurus',
+            'Ankylosaurus',
+            'Triceratops',
+            'Chickatrice',
+            'Mrs Whiskerpips',
+            'Narwhal',
+            'Dolphin',
+            'Ibex',
+            'Sasquatch',
+            'Wyvern',
+            'Lammergeier',
+            'Fire Stallion',
+            'Yellow Butterfly',
+            'Lobster',
+            'Ostrich',
+            'Bird of Paradise',
+            'Black Kite',
+            'Lunar White Tiger',
+            'DJ Snooze',
+            'Tanuki',
+            'Eel',
+            'Salamander',
+            'Cute-A-Cabra',
+            'Dragon',
+            'Rock',
+            'Starfish',
+            'Snowman',
+            'Dilophosaurus',
+            'Pterodactyl',
+            'Woolly Mammoth',
+            'Ghost Wolf',
+            'Sea Angel',
+            'Lionfish',
+            'Halloween Blue Scorpion',
+            'Halloween Black Mummy Cat',
+            'Alicorn',
+            'Bloodhound',
+            'Hydra',
+            'Marabou Stork',
+            'Skelebat',
+            'Toxic Kaijunior',
+            'Warthog',
+            'Cassowary',
+            'Ornate Horned Frog',
+            'Pomeranian',
+            'Orca',
+            'Dugong',
+            'Toucan',
+            'Lunar Ox',
+            'Ginger Cat',
+            'Dingo',
+            'Angus Calf',
+            'Eggnog Hare',
+            'Liger',
+            'Merhorse',
+            'Coyote',
+            'Frogspawn',
+            'Fossa',
+            'Cockroach',
+            'Mongoose',
+            'Indian Leopard',
+            'Woodpecker',
+            'Rodeo Bull',
+            'Turtle Doves',
+            'Scarecrow',
+            'Scarecrow Horse',
+            'Hammerhead Shark',
+            'Slug',
+            'Winter Fawn',
+            'Brachiosaurus',
+            'Velociraptor',
+            'Ground Sloth',
+            'Tasmanian Tiger',
+            'Stingray',
+            'Crab',
+            'Walrus',
+            'Kirin',
+            'Poison Dart Frog',
+            'Sea Skeleton Panda',
+            'Black Moon Bear',
+            'Blue Jay',
+            'Ancient Dragon',
+            'Zombie Chick',
+            'Oryx',
+            'Hermit Crab',
+            'Arctic Tern',
+            'Possum',
+            'Ibis',
+            'Show Pony',
+            'Ghost',
+            'Ice Cube',
+            'Kelp Raider',
+            'Bandicoot',
+            'Samoyed',
+            'Wren',
+            'Seahorse',
+            'Urchin',
+            'Arctic Hare',
+            'Shetland Pony Dark Brown',
+            'Dragonfly',
+            'Thorny Devil',
+            'Tarantula',
+            'Tawny Frogmouth',
+            'Rock Pigeon',
+            'Malaysian Tapir',
+            'Lunar Tiger',
+            'Banded Palm Civet',
+            'Yellow-lipped Sea Krait',
+            'Capuchin Monkey',
+            'Tree Sasquatch',
+            'Ox',
+            'Kelp Crewmate',
+            'Black Marlin',
+            'Beluga Whale',
+            'Onza',
+            'Ehecatl',
+            'Persian Cat',
+            'Moonpine',
+            'Zeopod',
+            'Oakee Wizard',
+            'Angler Fish',
+            'Borhyaena Gigantica',
+            'Wolpertinger',
+            'Rattlesnake',
+            'Gila Monster',
+            'Blue Whale',
+            'Sea Turtle',
+            'Mochi Meow',
+            'Waffle Wyrm',
+            'Kid Goat',
+            'Bali Starling',
+            'Gold Mahi Mahi',
+            'Maleo Bird',
+            'Rhino Beetle',
+            'Gorilla',
+            'Orange Betta Fish',
+            'White Choccybunny',
+            'Bullfrog',
+            'Red Cardinal',
+            'Amber Butterfly',
+            'Purrowl',
+            'Rainbow Trout',
+            'Tealwood Monster',
+            'Water Opossum',
+            'Grinmoire',
+            'Dracula Fish',
+            'Frankenfeline',
+            'Weevil',
+            'Sandfish',
+            'Armadillo',
+            'Badger',
+            'Ocelot',
+            'Kaijunior',
+            'Jumping Spider',
+            'Sado Mole',
+            'Gibbon',
+            'Ratatoskr',
+            'Chanekeh',
+            'Magpie',
+            'Hopbop',
+            'Storm Condor',
+            'Mosquito',
+            'Piranha',
+            'Mole',
+            'Corgi',
+            'Cherub Chipmunk',
+            'Fire Foal',
+            'Patchy Bear',
+            'Angelfish',
+            'Bluebottle Fly',
+            'Aye Aye',
+            'Abyssinian Cat',
+            'Shih Tzu',
+            'Muskrat',
+            'Blue Butterfly',
+            'Red Panda',
+            'Shiba Inu',
+            'Island Tarsier',
+            'Red Panda Ducky',
+            'Nurse Shark',
+            'Sneak Weasel',
+            'Ribbon Seal',
+            'Swordfish',
+            'Garden Snake',
+            'Robot',
+            'Flying Fish',
+            'Bakeneko',
+            'Bison',
+            'River Otter',
+            'Oakee Knight',
+            'Black-Footed Ferret',
+            'Pangolin',
+            'Cocoadile',
+            'Gummy Guana',
+            'Mahi Mahi',
+            'Humbug',
+            'Milk Choccybunny',
+            'Angus Cow',
+            'Japanese Snow Fairy',
+            'Tree Frog',
+            'Snorgle',
+            'Zebra',
+            'Parakeet',
+            'Jiggly Jerboa',
+            'Ruddy Duck',
+            'Orangutan',
+            'Poodle',
+            'Black Rhino',
+            'Mexican Wolf',
+            'Beaver',
+            'Bunny',
+            'Rabbit',
+            'Snow Puma',
+            'Fennec Fox',
+            'Pilot Gull',
+            'Tegu',
+            'Oakee',
+            'Glyptodon Ducky',
+            'Stygian Owl',
+            'Forest Sprite',
+            'Donkey',
+            'Camel',
+            'Black Tiger',
+            'Kakapo',
+            'Rubber Ducky',
+            'Chocolate Labrador',
+            'Puma',
+            'Snow Cat',
+            'California Condor',
+            'Galapagos Sea Lion',
+            'Buffalo',
+            'Cat',
+            'Dog',
+            'Otter',
+            'Ant',
+            'Mouse'
+        ];
+
+        // CUTE PETS — curated shortlist of the "aww" pets for the Cute Pets tab.
+        // Any name here that also exists in rawPetNames will show up under
+        // that category (keeps using the same real pet data/images/prices).
+        const CUTE_PET_NAMES = [
+            'Owl', 'Parrot', 'Giraffe', 'Giant Panda', 'Panda', 'Mini Pig', 'Pig',
+            'Sugar Glider', 'Koala', 'Red Panda', 'Toasty Red Panda', 'Alpaca',
+            'Corgi', 'Royal Corgi', 'Axolotl', 'Sugar Axolotl', 'Hedgehog',
+            'Chick', 'Happy Duckling', 'Sunrise Duckling', 'Bunny', 'Rabbit',
+            'Moon Rabbit', 'Water Rabbit', 'Hare', 'Arctic Hare', 'Quokka',
+            'Meerkat', 'Sloth', 'Otter', 'River Otter', 'Cabbit', 'Kiwi',
+            'Hamster', 'Golden Hamster', 'Diamond Hamster', 'Guinea Pig',
+            'Tortoiseshell Guinea Pig', 'Red Dutch Guinea Pig',
+            'Chocolate Dutch Guinea Pig', 'Kangaroo', 'Fennec Fox', 'Arctic Fox',
+            'Cow', 'Highland Cow', 'Cow Calf', 'Sea Otter', 'Penguin',
+            'Golden Penguin', 'King Penguin', 'Peppermint Penguin',
+            'Strawberry Penguin', 'Choco Penguin', 'Vanilla Penguin',
+            'Dango Penguins', 'Puffin', 'Flamingo', 'Turtle', 'Sea Turtle',
+            'Duckling', 'Goose', 'Chipmunk', 'Cherub Chipmunk', 'Mouse',
+            'Field Mouse', 'Gingerbread Mouse', 'Pink Cat', 'Munchkin Cat',
+            'Siamese Cat', 'Ginger Cat', 'Persian Cat', 'Pudding Cat',
+            'Frog', 'Tree Frog', 'Seahorse', 'Dolphin', 'Beluga Whale',
+            'Llama', 'Goat', 'Kid Goat', 'Lamb', 'Sheeeeep', 'Chick',
+            'Rooster', 'Hopbop', 'Peachick', 'Peahen', 'Squirrel',
+            'Red Squirrel', 'Nutcracker Squirrel', 'Capybara', 'Bandicoot',
+            'Aye Aye', 'Tarsier', 'Island Tarsier', 'Skunk', 'Raccoon',
+            'Groundhog', 'Platypus', 'Pomeranian', 'Shih Tzu', 'Poodle',
+            'Toy Poodle', 'Samoyed', 'Husky', 'Corn Doggo', 'Hot Doggo',
+            'Puptune', 'Pupcake'
+        ];
+
+        let activeVariants = {};
+        let cart = [];
+        let adminDeals = []; 
+        let selectedMethod = '';
+        let activeBuyerDeal = null; // the buyer's current deal (purchase/support/deal) so "Deal Chat" can reopen it
+
+        // ---------------- FIREBASE / FIRESTORE SETUP ----------------
+        // This is what makes deals show up in the Admin Panel from ANY visitor's
+        // browser, not just the one that created them — every deal now lives in
+        // a shared Firestore database instead of a local JS array.
+        const firebaseConfig = {
+            apiKey: "AIzaSyDFzh5VKXDHjfzvAS9l2TzRQnMTvpTbyWM",
+            authDomain: "bloxstar-7b96b.firebaseapp.com",
+            projectId: "bloxstar-7b96b",
+            storageBucket: "bloxstar-7b96b.firebasestorage.app",
+            messagingSenderId: "775244714867",
+            appId: "1:775244714867:web:abaa41eb41a9a8502beb06"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const dealsCollection = db.collection('deals');
+
+        // Admin Panel: listen to the WHOLE deals collection in realtime.
+        // Any deal created by any buyer, on any device, appears here instantly.
+        dealsCollection.onSnapshot(snapshot => {
+            adminDeals = [];
+            snapshot.forEach(docSnap => adminDeals.push(docSnap.data()));
+            adminDeals.sort((a, b) => a.id - b.id);
+            updateAdminPanel();
+        }, err => {
+            console.error('Admin deals listener failed:', err);
+            const adminList = document.getElementById('admin-deals-list');
+            if (adminList) {
+                adminList.innerHTML = `<div class="no-deals" style="color:#f87171;">⚠️ Can't load deals (${err.code || err.message}). This is almost always a Firestore security rules issue — the "deals" collection needs public read/write access.</div>`;
+            }
+        });
+
+        // Buyer side: listen to just THIS buyer's own deal document, so seller
+        // replies (and the "deal cleared" notice) show up live in their floating chat.
+        let buyerDealUnsubscribe = null;
+        function listenToBuyerDeal(dealId) {
+            if (buyerDealUnsubscribe) buyerDealUnsubscribe();
+            buyerDealUnsubscribe = dealsCollection.doc(String(dealId)).onSnapshot(docSnap => {
+                if (!docSnap.exists) {
+                    if (activeBuyerDeal && activeBuyerDeal.id === dealId) activeBuyerDeal = null;
+                    return;
+                }
+                const data = docSnap.data();
+                if (activeBuyerDeal && activeBuyerDeal.id === dealId) {
+                    activeBuyerDeal = data;
+                    if (document.getElementById('buyer-chat-window').style.display === 'flex') {
+                        loadBuyerChat(data.messages);
+                    }
+                }
+            }, err => console.error('Buyer deal listener failed:', err));
+        }
+
+        // FROST VALUE PRICING: every item has a "frost value" rating, and the
+        // real-money price is simply $100 per 1 frost value.
+        // Within each category, items are listed from most to least valuable,
+        // so frost value decays smoothly from the top item down to a tiny floor —
+        // calibrated to look like real StarPets-style price ranges per category.
+        function generateFrostValue(index, total, topFrost, floorFrost) {
+            const decay = Math.log(topFrost / floorFrost) / total;
+            let base = topFrost * Math.exp(-decay * index);
+            let jitter = 0.85 + Math.random() * 0.3; // +/-15% randomness
+            return Math.max(floorFrost, base * jitter);
+        }
+
+        const FROST_PRICE = 100; // $ per 1 frost value
+
+        // REAL FR (Fly + Ride) frost values, pulled from the community value list.
+        // Any pet name found here uses its real value; anything not listed
+        // (starter/basic pets with no tracked trade value) falls back to the
+        // generated curve below so it still shows up with a reasonable price.
+        const PET_FROST_VALUES = {
+            'Bat Dragon': 3.0,
+            'Shadow Dragon': 2.21,
+            'Giraffe': 1.46,
+            'Frost Dragon': 1.0,
+            'Owl': 0.794,
+            'Parrot': 0.632,
+            'Crow': 0.562,
+            'Balloon Unicorn': 0.546,
+            'Giant Panda': 0.521,
+            'African Wild Dog': 0.508,
+            'Cryptid': 0.435,
+            'Blazing Lion': 0.422,
+            'Haetae': 0.387,
+            'Evil Unicorn': 0.36,
+            'Orchid Butterfly': 0.356,
+            'Hedgehog': 0.219,
+            'Diamond Butterfly': 0.21,
+            'Dalmatian': 0.194,
+            'Jekyll Hydra': 0.187,
+            'Undead Jousting Horse': 0.187,
+            'Arctic Reindeer': 0.156,
+            'Mini Pig': 0.14,
+            'Hot Doggo': 0.127,
+            'Goose': 0.122,
+            'Cow': 0.119,
+            'Pelican': 0.119,
+            'Mermicorn': 0.108,
+            'Strawberry Shortcake Bat Dragon': 0.108,
+            'Chocolate Chip Bat Dragon': 0.0968,
+            'Monkey King': 0.0952,
+            'Tortoiseshell Guinea Pig': 0.0921,
+            'Sugar Glider': 0.0905,
+            'Cabbit': 0.0873,
+            'Peppermint Penguin': 0.0873,
+            'Turtle': 0.0825,
+            'Werewolf': 0.0778,
+            'Grim Dragon': 0.0762,
+            'Siamese Cat': 0.0746,
+            'Flamingo': 0.0667,
+            'Caterpillar': 0.0651,
+            'Candyfloss Chick': 0.0651,
+            'Kangaroo': 0.0603,
+            'Alpaca': 0.0571,
+            'Bush Elephant': 0.0571,
+            'Albino Monkey': 0.0556,
+            'Elephant': 0.0556,
+            'Crocodile': 0.0476,
+            'Shark Puppy': 0.0476,
+            'Lion': 0.0476,
+            'Fairy Bat Dragon': 0.046,
+            'Blue Dog': 0.046,
+            'Winged Tiger': 0.0444,
+            'Frost Unicorn': 0.0413,
+            'Moonbeam Peacock': 0.0397,
+            'Black-Chested Pheasant': 0.0397,
+            'Border Collie': 0.0381,
+            'Emperor Gorilla': 0.0381,
+            'Pirate Ghost Capuchin Monkey': 0.0381,
+            'Candicorn': 0.0365,
+            'Zombie Buffalo': 0.0365,
+            'Sea Slug': 0.0333,
+            'Jellyfish': 0.0333,
+            'Munchkin Cat': 0.0333,
+            'Red Dutch Guinea Pig': 0.0333,
+            'Vampire Dragon': 0.0302,
+            'Royal Mistletroll': 0.0302,
+            'Irish Water Spaniel': 0.0286,
+            'Pig': 0.0286,
+            'Sugar Axolotl': 0.0286,
+            'Lion Cub': 0.027,
+            'Many Mackerel': 0.027,
+            'Frostbite Bear': 0.027,
+            'Goat': 0.0254,
+            'Arctic Fox': 0.0254,
+            'Pink Cat': 0.0254,
+            'Bald Eagle': 0.0254,
+            'Tortuga de la Isla': 0.0254,
+            'Phantom Dragon': 0.0238,
+            'Tio De Nadal': 0.0238,
+            'Mechapup': 0.0238,
+            'Cupid Dragon': 0.0222,
+            'Velocirooster': 0.0222,
+            'Sheeeeep': 0.0222,
+            'Giant Anteater': 0.0222,
+            'Field Mouse': 0.0206,
+            'Owlbear': 0.0206,
+            'Strawberry Penguin': 0.0206,
+            'Nessie': 0.0206,
+            'Frost Fury': 0.0206,
+            'Meerkat': 0.0206,
+            'Sakura Spirit': 0.019,
+            'Ring-tailed Lemur': 0.019,
+            'Papa Moose': 0.0175,
+            'Shrew': 0.0175,
+            'Fallow Deer': 0.0175,
+            'Aestus': 0.0175,
+            'Solaris': 0.0175,
+            'Diamond Amazon': 0.0175,
+            'Brown Bear': 0.0175,
+            'Groundhog': 0.0175,
+            'Happy Clam': 0.0175,
+            'Tri-horned Treehopper': 0.0175,
+            'Caelum Cervi': 0.0168,
+            'Midnight Dragon': 0.0168,
+            'Puffin': 0.0165,
+            'Honey Badger': 0.0165,
+            'Lava Dragon': 0.0159,
+            'Hyena': 0.0159,
+            'Polar Bear': 0.0159,
+            'Halloween White Ghost Dragon': 0.0159,
+            'Silverback Gorilla': 0.0146,
+            'Glacier Kitsune': 0.0146,
+            'Platypus': 0.0146,
+            'Christmas Pudding Pup': 0.0146,
+            'Aurora Fox': 0.0143,
+            'Giant Gold Scarab': 0.0143,
+            'Hare': 0.0137,
+            'Pineapple Owl': 0.0137,
+            'Glacier Moth': 0.0137,
+            'Jousting Horse': 0.0137,
+            'Alley Cat': 0.0133,
+            'Moose Calf': 0.013,
+            'Dragonfruit Fox': 0.013,
+            'Dancing Dragon': 0.0127,
+            'Glormy Leo': 0.0127,
+            'Diamond Albatross': 0.0127,
+            'Purple Butterfly': 0.0121,
+            'Dango Penguins': 0.0105,
+            'Majestic Pony': 0.0105,
+            'Ice Cream Hermit Crab': 0.0105,
+            'Cerberus': 0.0105,
+            'Arctic Dusk Dragon': 0.0102,
+            'Diamond Hummingbird': 0.0102,
+            'Slime': 0.0102,
+            'Flaming Fox': 0.0102,
+            'Tree Kangaroo': 0.0102,
+            'Rose Dragon': 0.0098,
+            'Kookaburra': 0.0098,
+            'Llama': 0.0098,
+            'Cheetah': 0.0098,
+            'Wood Pigeon': 0.0095,
+            'Diamond Hamster': 0.0095,
+            'Glormy Hound': 0.0095,
+            'Albino Gorilla': 0.0095,
+            'Lavender Dragon': 0.0089,
+            'Turkey': 0.0089,
+            'Candy Hare': 0.0089,
+            'S\'mores Raccoon': 0.0086,
+            'Chocolate Dutch Guinea Pig': 0.0086,
+            'Latte Kitsune': 0.0083,
+            'Hero Gibbon': 0.0083,
+            'Corn Doggo': 0.0083,
+            'Golden Chow-Chow': 0.0083,
+            'Husky': 0.0083,
+            'Swan': 0.0083,
+            'Lamb': 0.0083,
+            '2D Kitty': 0.0083,
+            'Golden Penguin': 0.0079,
+            'Ice Golem': 0.0079,
+            'Scorching Kaijunior': 0.0079,
+            'Queen Bee': 0.0079,
+            'Ninja Monkey': 0.0079,
+            'Rainbow Dragon': 0.0079,
+            'Leopard Shark': 0.0079,
+            'Silly Duck': 0.0079,
+            'Mule': 0.0073,
+            'Diamond King Penguin': 0.0073,
+            'Leviathan': 0.0073,
+            'Skele-Rex': 0.007,
+            'Diamond Ladybug': 0.007,
+            'Peahen': 0.007,
+            'Sushi Penguin': 0.007,
+            'Frost Phoenix': 0.007,
+            'Ice Wolf': 0.007,
+            'Royal Corgi': 0.007,
+            'Harp Seal': 0.007,
+            'Chicken': 0.0067,
+            'Shark': 0.0067,
+            'Golden Rat': 0.0067,
+            'Dodo': 0.0067,
+            'Phoenix': 0.0067,
+            'Astronaut Gorilla': 0.0067,
+            'Ram': 0.0063,
+            'Prismatic Butterfly': 0.0063,
+            'Moonbeam Butterfly': 0.0063,
+            'Yule Log Dog': 0.0063,
+            'Naughty Mistletroll': 0.0063,
+            'Green Butterfly': 0.0063,
+            'Vanilla Penguin': 0.0063,
+            'Apple Owl': 0.0063,
+            'Peach Owl': 0.0063,
+            'Snow Monkey': 0.0063,
+            'Goldhorn': 0.0063,
+            'Chef Gorilla': 0.0063,
+            'Capybara': 0.006,
+            'T-Rex': 0.006,
+            'Mini Schnauzer': 0.006,
+            'French Bulldog': 0.006,
+            'Kelp Captain': 0.006,
+            'Pirate Hermit Crab': 0.006,
+            'Toy Monkey': 0.006,
+            'Lava Wolf': 0.006,
+            'Spinosaurus': 0.006,
+            'Puffer Fish': 0.006,
+            'Unicorn': 0.006,
+            'German Shepherd': 0.0057,
+            'Gaelic Fae': 0.0057,
+            'Wild Boar': 0.0057,
+            'Rhino': 0.0057,
+            'Capricorn': 0.0057,
+            'Black Panther': 0.0057,
+            'Violet Butterfly': 0.0057,
+            'Golden Walrus': 0.0057,
+            'Firefly': 0.0057,
+            'Volcanic Rhino': 0.0057,
+            'Axolotl': 0.0057,
+            'Peacock': 0.0057,
+            'Octopus': 0.0057,
+            'Gargoyle': 0.0057,
+            'Ghost Bunny': 0.0057,
+            'Naga Dragon': 0.0057,
+            'White Sand Dollar': 0.0057,
+            'Red Sand Dollar': 0.0057,
+            'Kiwi': 0.0057,
+            'Drake': 0.0057,
+            'Panda': 0.0057,
+            'Shetland Pony Light Brown': 0.0057,
+            'Burger Bear': 0.0057,
+            'Scarebear': 0.0057,
+            'Cactus Friend': 0.0057,
+            'Black Widow': 0.0057,
+            'Zombie Wolf': 0.0057,
+            'Business Monkey': 0.0057,
+            'Black Springer Spaniel': 0.0057,
+            'Dire Stag': 0.0057,
+            'Brown Springer Spaniel': 0.0057,
+            'Binturong': 0.0054,
+            'English Sheepdog': 0.0054,
+            'Winged Horse': 0.0054,
+            'Water Rabbit': 0.0054,
+            'Princess Capuchin Monkey': 0.0051,
+            'Reindeer': 0.0051,
+            'Ghost Dog': 0.0051,
+            'Evil Rock': 0.0051,
+            'Yeti': 0.0051,
+            'Gilded Snake': 0.0051,
+            'Cuddly Candle': 0.0051,
+            'Golden Hummingbird': 0.0051,
+            'Orange Butterfly': 0.0051,
+            'White Amazon': 0.0051,
+            'Hippogriff': 0.0051,
+            'Mushroom Friend': 0.0051,
+            'Pretty Pony': 0.0051,
+            'Influencer Gibbon': 0.0051,
+            'Guardian Lion': 0.0051,
+            'Lynx': 0.0051,
+            'Wooly Rhino': 0.0051,
+            'Squid': 0.0051,
+            'Moon Rabbit': 0.0051,
+            'Snowball Pet': 0.0048,
+            'Royal Capuchin Monkey': 0.0048,
+            'Golden Hamster': 0.0048,
+            'Karate Gorilla': 0.0048,
+            'Snow Owl': 0.0048,
+            'Golden Ladybug': 0.0048,
+            'Dimorphodon': 0.0048,
+            'Golden King Penguin': 0.0048,
+            'Green-Chested Pheasant': 0.0048,
+            'King Bee': 0.0048,
+            'Maneki-Neko': 0.0048,
+            'Sunrise Duckling': 0.0048,
+            'Great Pyrenees': 0.0048,
+            'Chocolate Chow-Chow': 0.0048,
+            'Black Chow-Chow': 0.0048,
+            'Chameleon': 0.0048,
+            'Robo Dog': 0.0048,
+            'Seabed Creeper': 0.0048,
+            'Blue Betta Fish': 0.0048,
+            'Criosphinx': 0.0044,
+            'Pupcake': 0.0044,
+            'Bunny Swirl': 0.0044,
+            'Golden Albatross': 0.0044,
+            'Hawk': 0.0044,
+            'Billy Goat': 0.0044,
+            'Ranger Beaver': 0.0044,
+            'Winter Buck': 0.0044,
+            'Mecha Meow': 0.0044,
+            'Super Saru': 0.0044,
+            'Happy Duckling': 0.0044,
+            'Baku': 0.0044,
+            'Berry Cool Cube': 0.0044,
+            'Cobra': 0.0044,
+            'Frostbite Cub': 0.0044,
+            'Blue Ringed Octopus': 0.0044,
+            'Red Squirrel': 0.0044,
+            'Amami Rabbit': 0.0044,
+            'Kitsune': 0.0043,
+            'Chimera': 0.0043,
+            'Shadow Dragon Ducky': 0.0043,
+            'Nautilus': 0.0043,
+            'Flaming Zebra': 0.0043,
+            'Mr Whiskerpips': 0.0043,
+            'Royal Palace Spaniel': 0.0043,
+            'Scarecrow Crow': 0.0043,
+            'Shiver Wolf': 0.0043,
+            'Griffin': 0.0043,
+            'Flower Power Duckling': 0.0043,
+            'Space Whale': 0.0043,
+            'Quokka': 0.0043,
+            'Giant Blue Scarab': 0.0043,
+            'Lunar Moon Bear': 0.0043,
+            'Ash Zebra': 0.0043,
+            'Highland Cow': 0.0043,
+            'Gecko': 0.0043,
+            'Black Macaque': 0.0043,
+            'Chipmunk': 0.0043,
+            'Tasmanian Devil': 0.0043,
+            'Cow Calf': 0.0043,
+            'Musk Ox': 0.0043,
+            'Hippo': 0.0043,
+            'Golden Jaguar': 0.0043,
+            'Tarsier': 0.0043,
+            'Toasty Red Panda': 0.0043,
+            'Castle Hermit Crab': 0.0043,
+            'Glormy Dolphin': 0.0043,
+            'Horse': 0.0041,
+            'Priceless Shrimp': 0.0041,
+            'Ice Moth Dragon': 0.0041,
+            'Merry Mistletroll': 0.0041,
+            'Fleur De Ice': 0.0041,
+            'Evil Chick': 0.0041,
+            'Coconut Friend': 0.0041,
+            'Sunglider': 0.0041,
+            'Pumpkin Friend': 0.0041,
+            'Primal Kaijunior': 0.0041,
+            'Slimingo': 0.0041,
+            'Halloween Golden Mummy Cat': 0.0041,
+            'Vermilion Butterfly': 0.0041,
+            'Dimension Drifter': 0.0041,
+            'Striped Eggy': 0.0041,
+            'Leopard Cat': 0.0041,
+            'Villain Gibbon': 0.0041,
+            'Irish Elk': 0.0041,
+            'Kraken': 0.0041,
+            'Rosy Maple Moth': 0.0041,
+            'Emberlight': 0.0041,
+            'Kitty Bat': 0.0041,
+            'Albino Bat': 0.0041,
+            'Koala': 0.0041,
+            'Headless Horse': 0.0041,
+            'Halloween Evil Dachshund': 0.0041,
+            'Pudding Cat': 0.0041,
+            'Frostclaw': 0.0041,
+            'Candy Cane Snail': 0.0041,
+            'Evil Basilisk': 0.0041,
+            'Evil Chickatrice': 0.0041,
+            'Indian Flying Fox': 0.0041,
+            'Moonlight Moth': 0.0041,
+            'Golden Tortoise Beetle': 0.0041,
+            'Elasmosaurus': 0.0041,
+            'Eggnog Dog': 0.0041,
+            'Koi Carp': 0.0041,
+            'Canadian Goose': 0.0041,
+            'Pink Betta Fish': 0.0041,
+            'Mirai Moth': 0.004,
+            'Nightmare Owl': 0.004,
+            'Frog': 0.004,
+            'Wolf': 0.004,
+            'Chick': 0.004,
+            'Rooster': 0.004,
+            'Partridge': 0.004,
+            'St Bernard': 0.004,
+            'Lunar Gold Tiger': 0.004,
+            'Dracula Parrot': 0.004,
+            'Inmate Capuchin Monkey': 0.004,
+            'Preppy Capuchin Monkey': 0.004,
+            'Scarecrow Cat': 0.004,
+            'Sprout Snail': 0.004,
+            'Clownfish': 0.004,
+            'Halloween White Skeleton Dog': 0.004,
+            'King Penguin': 0.004,
+            'Glyptodon': 0.004,
+            'Longhorn Cow': 0.004,
+            'Water Moon Bear': 0.004,
+            'Feesh': 0.004,
+            'Burning Bunny': 0.004,
+            'Toy Poodle': 0.004,
+            'Seagull': 0.004,
+            'Punk Pony': 0.004,
+            'Therapy Dog': 0.004,
+            'Summer Walrus': 0.004,
+            'Scarlet Butterfly': 0.004,
+            'Ostrich': 0.004,
+            'Cassowary': 0.004,
+            'Fire Mare': 0.0038,
+            'Snowball Pug': 0.0038,
+            'Kage Crow': 0.0038,
+            'Hamster': 0.0038,
+            'Love Bird': 0.0038,
+            'Peachick': 0.0038,
+            'Seafoam Butterfly': 0.0038,
+            'Angus Bull': 0.0038,
+            'Sweetheart Rat': 0.0038,
+            'Green Amazon': 0.0038,
+            'Giant Black Scarab': 0.0038,
+            'Bauble Buddies': 0.0038,
+            'Hummingbird': 0.0038,
+            'Strawberry Shortcake Ducky': 0.0038,
+            'Puptune': 0.0038,
+            'Brown-Chested Pheasant': 0.0038,
+            'Magma Moose': 0.0038,
+            'Praying Mantis': 0.0038,
+            'Rice Cake Rabbit': 0.0038,
+            'Metal Ox': 0.0038,
+            'Goldfish': 0.0038,
+            'Sloth': 0.0038,
+            'Albatross': 0.0038,
+            'Clover Cow': 0.0038,
+            'Skunk': 0.0038,
+            'Komodo Dragon': 0.0038,
+            'Tanuki': 0.0038,
+            'Glormy Crab': 0.0035,
+            'Clementine Owl': 0.0035,
+            'Subzero Scorpion': 0.0035,
+            'Momma Moose': 0.0035,
+            'Diamond Unicorn': 0.0035,
+            'Penguin': 0.0035,
+            'Peregrine Falcon': 0.0035,
+            'Gingerbread Reindeer': 0.0035,
+            'Starhopper': 0.0035,
+            'Singularity Pisces': 0.0035,
+            'Shetland Pony White': 0.0035,
+            'Grave Owl': 0.0035,
+            'Choco Penguin': 0.0035,
+            'Sabertooth': 0.0035,
+            'Kappakid': 0.0035,
+            'Raccoon': 0.0035,
+            'Magma Snail': 0.0035,
+            'Basilisk': 0.0035,
+            'Deinonychus': 0.0035,
+            'Kelp Hunter': 0.0035,
+            'Blossom Snake': 0.0035,
+            'Prism Snake': 0.0035,
+            'Nebula Snake': 0.0035,
+            'Steppe Lion': 0.0035,
+            'Snow Leopard': 0.0035,
+            'Tan Chow-Chow': 0.0035,
+            'Vulture': 0.0035,
+            'Roadrunner': 0.0035,
+            'Deathstalker Scorpion': 0.0035,
+            'Ghost Chick': 0.0035,
+            'Fanghorn Tortoise': 0.0035,
+            'Wildfire Hawk': 0.0035,
+            'Spider Crab': 0.0035,
+            'Trapdoor Snail': 0.0035,
+            'Pine Marten': 0.0035,
+            'Christmas Spirit': 0.0035,
+            'Sasquatch': 0.0035,
+            'Wyvern': 0.0035,
+            'Lobster': 0.0035,
+            'Bird of Paradise': 0.0035,
+            'Salamander': 0.0035,
+            'Sea Angel': 0.0035,
+            'Hydra': 0.0035,
+            'Ornate Horned Frog': 0.0035,
+            'Eggnog Hare': 0.0035,
+            'Coyote': 0.0035,
+            'Mongoose': 0.0035,
+            'Malaysian Tapir': 0.0035,
+            'Diamond Dragon': 0.0032,
+            'Ghostly Cat': 0.0032,
+            'Ringmaster Gibbon': 0.0032,
+            'Winter Doe': 0.0032,
+            'Singularity Beetle': 0.0032,
+            'Gingerbread Hare': 0.0032,
+            'Ladybug': 0.0032,
+            'Mecha R4BBIT': 0.0032,
+            'Officer Gibbon': 0.0032,
+            'Firefighter Gibbon': 0.0032,
+            'Undead Elk': 0.0032,
+            'Maine Coon': 0.0032,
+            'Robin': 0.0032,
+            'Nutcracker Squirrel': 0.0032,
+            'Ermine': 0.0032,
+            'Gingerbread Mouse': 0.0032,
+            'Red Crowned Crane': 0.0032,
+            'Red Fox': 0.0032,
+            'Cold Cube': 0.0032,
+            'Australian Kelpie': 0.0032,
+            'Emu': 0.0032,
+            'Ankylosaurus': 0.0032,
+            'Narwhal': 0.0032,
+            'Ibex': 0.0032,
+            'Lammergeier': 0.0032,
+            'Yellow Butterfly': 0.0032,
+            'Black Kite': 0.0032,
+            'Lunar White Tiger': 0.0032,
+            'Eel': 0.0032,
+            'Cute-A-Cabra': 0.0032,
+            'Rock': 0.0032,
+            'Snowman': 0.0032,
+            'Dilophosaurus': 0.0032,
+            'Pterodactyl': 0.0032,
+            'Woolly Mammoth': 0.0032,
+            'Bloodhound': 0.0032,
+            'Warthog': 0.0032,
+            'Merhorse': 0.0032,
+            'Indian Leopard': 0.0032,
+            'Zombie Chick': 0.0032,
+            'Possum': 0.0032,
+            'Seahorse': 0.0032,
+            'Rock Pigeon': 0.0032,
+            'Black Marlin': 0.0032,
+            'Golden Unicorn': 0.003,
+            'Manta Ray': 0.003,
+            'Diamond Griffin': 0.003,
+            'Halloween White Mummy Cat': 0.003,
+            'Ice Cube': 0.003,
+            'Arctic Hare': 0.003,
+            'Golden Dragon': 0.0029,
+            'Monkey': 0.0029,
+            'Chilling Spider': 0.0029,
+            'Easter Bunny': 0.0029,
+            'Bee': 0.0029,
+            'Stegosaurus': 0.0029,
+            'Triceratops': 0.0029,
+            'Chickatrice': 0.0029,
+            'Dolphin': 0.0029,
+            'Fire Stallion': 0.0029,
+            'DJ Snooze': 0.0029,
+            'Lionfish': 0.0029,
+            'Marabou Stork': 0.0029,
+            'Skelebat': 0.0029,
+            'Toxic Kaijunior': 0.0029,
+            'Dugong': 0.0029,
+            'Lunar Ox': 0.0029,
+            'Liger': 0.0029,
+            'Frogspawn': 0.0029,
+            'Woodpecker': 0.0029,
+            'Scarecrow Horse': 0.0029,
+            'Slug': 0.0029,
+            'Kirin': 0.0029,
+            'Poison Dart Frog': 0.0029,
+            'Blue Jay': 0.0029,
+            'Oryx': 0.0029,
+            'Arctic Tern': 0.0029,
+            'Ibis': 0.0029,
+            'Kelp Raider': 0.0029,
+            'Urchin': 0.0029,
+            'Thorny Devil': 0.0029,
+            'Persian Cat': 0.0029,
+            'Orange Betta Fish': 0.0029,
+            'Dracula Fish': 0.0029,
+            'Golden Griffin': 0.0027,
+            'Alicorn': 0.0027,
+            'Cockroach': 0.0027,
+            'Winter Fawn': 0.0027,
+            'Walrus': 0.0027,
+            'Weevil': 0.0027,
+            'Mrs Whiskerpips': 0.0025,
+            'Halloween Blue Scorpion': 0.0025,
+            'Rodeo Bull': 0.0025,
+            'Scarecrow': 0.0025,
+            'Sea Skeleton Panda': 0.0025,
+            'Tarantula': 0.0025
+        };
+
+
+
+        // ADOPT ME PET WEAR / ACCESSORIES — exact items + images requested
+        const WEAR_ITEMS = [
+            { name: 'Chocolate Chip Bat Dragon Backpack', img: 'https://amvgg.com/items/Chocolate%20Chip%20Bat%20Dragon%20Backpack.webp', price: 0.99 },
+            { name: 'Ice Cream Cone Hat', img: 'https://amvgg.com/items/Ice%20Cream%20Cone%20Hat.webp', price: 2.99 },
+            { name: 'Tiny Wings', img: 'https://amvgg.com/items/Tiny%20Wings.webp', price: 1.99 },
+            { name: 'Toaster Hat', img: 'https://amvgg.com/items/Toaster%20Hat.webp', price: 2.99 },
+            { name: 'Unicorn Horn', img: 'https://amvgg.com/items/Unicorn%20Horn.webp', price: 6.99 },
+            { name: '2022 Birthday Cake', img: 'https://amvgg.com/items/2022%20Birthday%20Cake.webp', price: 7.99 },
+            { name: 'Rainbow Maker', img: 'https://amvgg.com/items/Rainbow%20Maker.webp', price: 20.99 },
+            { name: 'Spring Bunny Feet', img: 'https://amvgg.com/items/Spring%20Bunny%20Feet.webp', price: 0.99 },
+            { name: 'Spring Bunny Hood', img: 'https://amvgg.com/items/Spring%20Bunny%20Hood.webp', price: 2 },
+            { name: 'Spring Bunny Nose', img: 'https://amvgg.com/items/Spring%20Bunny%20Nose.webp', price: 0.99 },
+            { name: 'Unicorn Backpack', img: 'https://amvgg.com/items/Unicorn%20Backpack.webp', price: 1 },
+            { name: 'Pancake Stack', img: 'https://amvgg.com/items/Pancake%20Stack.webp', price: 0.99 }
+        ];
+
+        // ADOPT ME POTIONS — exact items + images requested
+        const POTION_ITEMS = [
+            { name: 'Ride-A-Pet Potion', img: 'https://amvgg.com/items/Ride-A-Pet%20Potion.webp', price: 0.55 },
+            { name: 'Fly-A-Pet Potion', img: 'https://amvgg.com/items/Fly-A-Pet%20Potion.webp', price: 0.88 }
+        ];
+
+        // TIER CLASSIFICATION — buckets pets into High / Mid / Low tier based on
+        // their position in rawPetNames (which runs most → least valuable):
+        //   High Tier: Bat Dragon  → Evil Unicorn
+        //   Mid Tier:  Orchid Butterfly → Sugar Axolotl
+        //   Low Tier:  Irish Water Spaniel → every pet after it
+        const HIGH_TIER_END_IDX = rawPetNames.indexOf('Evil Unicorn');     // inclusive
+        const MID_TIER_END_IDX = rawPetNames.indexOf('Sugar Axolotl');     // inclusive
+        function getPetTierByIndex(index) {
+            if (HIGH_TIER_END_IDX >= 0 && index <= HIGH_TIER_END_IDX) return 'high';
+            if (MID_TIER_END_IDX >= 0 && index <= MID_TIER_END_IDX) return 'mid';
+            return 'low';
+        }
+
+        function buildCategory(names, type, topFrost, floorFrost, imgFolder, startId) {
+            return names.map((name, index) => {
+                const realFrost = (type === 'pet') ? PET_FROST_VALUES[name] : undefined;
+                const frost = (realFrost !== undefined)
+                    ? realFrost
+                    : generateFrostValue(index, names.length, topFrost, floorFrost);
+                return {
+                    id: startId + index,
+                    type: type,
+                    name: name,
+                    cute: CUTE_PET_NAMES.includes(name),
+                    frost: frost,
+                    tier: (type === 'pet') ? getPetTierByIndex(index) : null,
+                    price: parseFloat((frost * FROST_PRICE).toFixed(2)),
+                    img: `https://elvebredd.com/images/${imgFolder}/${encodeURIComponent(name)}.png?dpl=20260712-155315`
+                };
+            });
+        }
+
+        // Wear & Potions: fixed catalog. Use each item's own price if set, otherwise fall back to $100/frost.
+        function buildFixedCategory(items, type, startId) {
+            return items.map((it, index) => ({
+                id: startId + index,
+                type: type,
+                name: it.name,
+                frost: 1,
+                price: (typeof it.price === 'number') ? it.price : FROST_PRICE,
+                img: it.img
+            }));
+        }
+
+        // On elvebredd.com, "frost value" is literally defined relative to one
+        // real reference pet: the Frost Dragon = 1 frost value (the base unit
+        // the whole scale is built on). We anchor our pet curve to that real
+        // point so at least this pet's number matches elvebredd, and everything
+        // else decays around it the same way as before.
+        function calibrateTopFrost(anchorIndex, anchorValue, total, floorFrost) {
+            const p = anchorIndex / total;
+            return Math.pow(anchorValue / Math.pow(floorFrost, p), 1 / (1 - p));
+        }
+
+        const PET_FLOOR_FROST = 0.0005;
+        const frostDragonIdx = rawPetNames.indexOf('Frost Dragon');
+        const PET_TOP_FROST = frostDragonIdx >= 0
+            ? calibrateTopFrost(frostDragonIdx, 1, rawPetNames.length, PET_FLOOR_FROST)
+            : 0.15; // fallback if the list ever changes and loses Frost Dragon
+
+        const petDatabase = buildCategory(rawPetNames, 'pet', PET_TOP_FROST, PET_FLOOR_FROST, 'pets', 1);
+        // Lock Frost Dragon's value to exactly 1 (no random jitter) since it's the anchor itself
+        const frostDragonEntry = petDatabase.find(p => p.name === 'Frost Dragon');
+        if (frostDragonEntry) { frostDragonEntry.frost = 1; frostDragonEntry.price = FROST_PRICE; }
+
+        const database = [
+            ...petDatabase,
+            ...buildFixedCategory(WEAR_ITEMS, 'wear', 200000),
+            ...buildFixedCategory(POTION_ITEMS, 'potion', 300000)
+        ];
+
+        // CATEGORY FILTER
+        let currentCategory = 'all';
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cat === cat);
+            });
+            document.querySelectorAll('.side-nav-btn[data-cat]').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cat === cat);
+            });
+            render();
+        }
+
+        // TIER FILTER (only affects pets — wear/potions always show regardless of tier)
+        let currentTier = 'all';
+        function setTier(tier) {
+            currentTier = tier;
+            document.querySelectorAll('.tier-tab').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tier === tier);
+            });
+            render();
+        }
+
+        // Side-nav buttons call this so they also scroll the page to the products section
+        function setCategoryFromSide(cat, btnEl) {
+            setCategory(cat);
+            const productsEl = document.getElementById('products');
+            if (productsEl) productsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        const CATEGORY_EMOJI = { wear: '🎩', potion: '🧪' };
+
+        // Pets with no real picture get removed (as requested). Eggs / Pet Wear /
+        // Potions instead fall back to a category icon so they still show up
+        // in the store even if the exact image URL isn't right.
+        function handleImgError(imgEl, type) {
+            if (type === 'pet') {
+                const card = imgEl.closest('.card');
+                if (card) card.remove();
+                return;
+            }
+            imgEl.onerror = null;
+            imgEl.outerHTML = `<div style="font-size:56px; width:100%; height:100%; display:flex; align-items:center; justify-content:center;">${CATEGORY_EMOJI[type] || '❓'}</div>`;
+        }
+
+        // RENDER PRODUCTS
+        function render() {
+            const grid = document.getElementById('products');
+            if(!grid) return;
+            const searchVal = document.getElementById('search').value.toLowerCase();
+
+            // Build all card HTML in one array and join once — much faster than
+            // repeatedly doing grid.innerHTML += '...' in a loop (which forces the
+            // browser to re-parse the whole growing string on every iteration and
+            // was the cause of the page freezing/hanging with hundreds of pets).
+            let cardsHTML = [];
+            database.forEach(item => {
+                if(searchVal && !item.name.toLowerCase().includes(searchVal)) return;
+                if(currentCategory === 'cute') {
+                    if(!item.cute) return;
+                } else if(currentCategory !== 'all' && item.type !== currentCategory) {
+                    return;
+                }
+                if(currentTier !== 'all' && item.type === 'pet' && item.tier !== currentTier) return;
+
+                cardsHTML.push(buildCardHTML(item));
+            });
+            grid.innerHTML = cardsHTML.join('');
+        }
+
+        function buildCardHTML(item) {
+            const isPet = item.type === 'pet';
+            if (!activeVariants[item.id]) activeVariants[item.id] = 'normal';
+            let currentVar = isPet ? activeVariants[item.id] : 'normal';
+            let mult = currentVar === 'neon' ? 4 : (currentVar === 'mega' ? 10 : 1);
+            let displayFrost = (item.frost * mult);
+            let displayPrice = isPet ? (displayFrost * FROST_PRICE).toFixed(2) : item.price.toFixed(2);
+
+            let variantColor = currentVar === 'neon' ? '#22c55e' : (currentVar === 'mega' ? '#a855f7' : '#16a34a');
+            let variantBadge = currentVar === 'neon'
+                ? `<span style="position:absolute; top:6px; left:6px; background:#22c55e; color:white; font-size:10px; font-weight:900; padding:2px 6px; border-radius:6px;">NEON</span>`
+                : (currentVar === 'mega'
+                    ? `<span style="position:absolute; top:6px; left:6px; background:#a855f7; color:white; font-size:10px; font-weight:900; padding:2px 6px; border-radius:6px;">MEGA</span>`
+                    : '');
+
+            let variantButtonsHTML = isPet ? `
+                    <div class="variants">
+                        <button class="v-btn normal ${currentVar === 'normal' ? 'active' : ''}" onclick="updatePrice(${item.id}, 'normal')">Normal</button>
+                        <button class="v-btn neon ${currentVar === 'neon' ? 'active' : ''}" onclick="updatePrice(${item.id}, 'neon')">Neon</button>
+                        <button class="v-btn mega ${currentVar === 'mega' ? 'active' : ''}" onclick="updatePrice(${item.id}, 'mega')">Mega</button>
+                    </div>` : '';
+
+            let frostLineHTML = isPet
+                ? `<div style="font-size:11px; color:#94a3b8; margin-top:-6px; margin-bottom:6px;">❄️ ${displayFrost.toFixed(4)} Frost Value</div>`
+                : '';
+
+            const TIER_LABEL = { high: '🔥 High Tier', mid: '⭐ Mid Tier', low: '🔹 Low Tier' };
+            let tierBadgeHTML = (isPet && item.tier)
+                ? `<span class="tier-badge ${item.tier}">${TIER_LABEL[item.tier]}</span>`
+                : '';
+
+            return `
+                <div class="card" id="card-${item.id}">
+                    <div class="img-container" id="badge-${item.id}">
+                        ${variantBadge}
+                        <img src="${item.img}" alt="${item.name}" onerror="handleImgError(this, '${item.type}')">
+                    </div>
+                    ${tierBadgeHTML}
+                    <div class="pet-title">${item.name}</div>
+                    <div id="variants-${item.id}">${variantButtonsHTML}</div>
+                    <div class="price" id="price-${item.id}" style="color:${variantColor};">$${displayPrice}</div>
+                    <div id="frost-${item.id}">${frostLineHTML}</div>
+                    <button class="buy" onclick="addToCart(${item.id}, '${item.name}', ${item.price})">🛒 Add To Cart</button>
+                </div>
+            `;
+        }
+
+        document.getElementById('search').addEventListener('input', render);
+
+        // Switching Normal/Neon/Mega only patches that one card in place —
+        // it no longer rebuilds the whole grid, so the page doesn't jump/flicker.
+        function updatePrice(id, variant) {
+            activeVariants[id] = variant;
+            const item = database.find(d => d.id === id);
+            if (!item) return;
+            const card = document.getElementById(`card-${id}`);
+            if (!card) return; // card isn't on screen (filtered out / image removed)
+
+            let mult = variant === 'neon' ? 4 : (variant === 'mega' ? 10 : 1);
+            let displayFrost = (item.frost * mult);
+            let displayPrice = (displayFrost * FROST_PRICE).toFixed(2);
+            let variantColor = variant === 'neon' ? '#22c55e' : (variant === 'mega' ? '#a855f7' : '#16a34a');
+            let variantBadge = variant === 'neon'
+                ? `<span style="position:absolute; top:6px; left:6px; background:#22c55e; color:white; font-size:10px; font-weight:900; padding:2px 6px; border-radius:6px;">NEON</span>`
+                : (variant === 'mega'
+                    ? `<span style="position:absolute; top:6px; left:6px; background:#a855f7; color:white; font-size:10px; font-weight:900; padding:2px 6px; border-radius:6px;">MEGA</span>`
+                    : '');
+
+            // price + color
+            const priceEl = document.getElementById(`price-${id}`);
+            if (priceEl) { priceEl.style.color = variantColor; priceEl.innerText = `$${displayPrice}`; }
+
+            // frost line
+            const frostEl = document.getElementById(`frost-${id}`);
+            if (frostEl) frostEl.innerHTML = `<div style="font-size:11px; color:#94a3b8; margin-top:-6px; margin-bottom:6px;">❄️ ${displayFrost.toFixed(4)} Frost Value</div>`;
+
+            // badge (keep the <img> that's already loaded, just swap the badge span)
+            const badgeContainer = document.getElementById(`badge-${id}`);
+            if (badgeContainer) {
+                const existingImg = badgeContainer.querySelector('img');
+                badgeContainer.innerHTML = variantBadge + (existingImg ? existingImg.outerHTML : '');
+            }
+
+            // active state on the 3 buttons
+            const variantsWrap = document.getElementById(`variants-${id}`);
+            if (variantsWrap) {
+                variantsWrap.querySelectorAll('.v-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.classList.contains(variant));
+                });
+            }
+        }
+
+        // CART LOGIC
+        function addToCart(id, name, basePrice) {
+            let variant = activeVariants[id] || 'normal';
+            let mult = variant === 'neon' ? 4 : (variant === 'mega' ? 10 : 1);
+            let finalPrice = parseFloat((basePrice * mult).toFixed(2));
+            let dbItem = database.find(d => d.id === id);
+
+            let existing = cart.find(item => item.id === id && item.variant === variant);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ id, name, variant, price: finalPrice, qty: 1, img: dbItem ? dbItem.img : getElvebreddImage(name) });
+            }
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        function changeQty(id, variant, delta) {
+            let item = cart.find(i => i.id === id && i.variant === variant);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    cart = cart.filter(i => !(i.id === id && i.variant === variant));
+                }
+            }
+            updateCartUI();
+        }
+
+        function deleteItem(id, variant) {
+            cart = cart.filter(i => !(i.id === id && i.variant === variant));
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const totalCount = document.getElementById('cart-count');
+            const subtotalLabel = document.getElementById('subtotal-label');
+            const subtotalPrice = document.getElementById('cart-subtotal');
+            const checkoutBtn = document.getElementById('checkout-main-btn');
+
+            let totalItems = cart.reduce((acc, curr) => acc + curr.qty, 0);
+            let totalCash = cart.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
+
+            totalCount.innerText = totalItems;
+            subtotalLabel.innerText = `Subtotal (${totalItems} items)`;
+            subtotalPrice.innerText = `$${totalCash.toFixed(2)}`;
+
+            if(totalItems > 0) {
+                checkoutBtn.removeAttribute('disabled');
+            } else {
+                checkoutBtn.setAttribute('disabled', 'true');
+            }
+
+            if(cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart-msg">
+                        <span class="empty-cart-icon">🛒</span>
+                        <div class="empty-cart-title">Your Cart is Empty</div>
+                        <div class="empty-cart-text">Looks like you haven't added any premium pets yet.</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+            cart.forEach(item => {
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <span class="wm-mini" style="width:60px;height:60px;background:#f8fafc;border-radius:8px;">
+                            <img src="${item.img}" alt="${item.name}" style="width:100%;height:100%;object-fit:contain;">
+                        </span>
+                        <div class="item-details">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-variant">${item.variant}</div>
+                            <div class="quantity-controls">
+                                <button class="qty-btn" onclick="changeQty(${item.id}, '${item.variant}', -1)">-</button>
+                                <div class="qty-val">${item.qty}</div>
+                                <button class="qty-btn" onclick="changeQty(${item.id}, '${item.variant}', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="item-price-delete">
+                            <button class="delete-btn" onclick="deleteItem(${item.id}, '${item.variant}')">✕</button>
+                            <div class="item-price">$${(item.price * item.qty).toFixed(2)}</div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // DISPLAY MODALS
+        function toggleCart(open) {
+            document.getElementById('cart-sidebar').classList.toggle('open', open);
+            document.getElementById('cart-overlay').classList.toggle('open', open);
+        }
+
+        function togglePaymentModal(open) {
+            document.getElementById('payment-modal').classList.toggle('open', open);
+            document.getElementById('cart-overlay').classList.toggle('open', open);
+        }
+
+        function toggleCryptoModal(open) {
+            document.getElementById('crypto-modal').classList.toggle('open', open);
+            document.getElementById('cart-overlay').classList.toggle('open', open);
+        }
+
+        function toggleTicketModal(open) {
+            document.getElementById('ticket-modal').classList.toggle('open', open);
+            document.getElementById('cart-overlay').classList.toggle('open', open);
+        }
+
+        function toggleSupportModal(open) {
+            document.getElementById('support-modal').classList.toggle('open', open);
+            document.getElementById('cart-overlay').classList.toggle('open', open);
+        }
+
+        function toggleDealChatModal(open) {
+            document.getElementById('deal-chat-modal').classList.toggle('open', open);
+            document.getElementById('cart-overlay').classList.toggle('open', open);
+        }
+
+        function closeAllPanels() {
+            toggleCart(false);
+            togglePaymentModal(false);
+            toggleCryptoModal(false);
+            toggleTicketModal(false);
+            toggleSupportModal(false);
+            toggleDealChatModal(false);
+        }
+
+        function openPaymentModal() {
+            toggleCart(false);
+            let totalItems = cart.reduce((acc, curr) => acc + curr.qty, 0);
+            let totalCash = cart.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
+
+            document.getElementById('modal-items-qty').innerText = totalItems;
+            document.getElementById('modal-total-price').innerText = `$${totalCash.toFixed(2)}`;
+            togglePaymentModal(true);
+        }
+
+        // PayPal / Credit Card / Other Coins go through a support ticket instead of
+        // the automated order flow — a seller manually arranges these payments.
+        function openPaymentSupportTicket(methodName) {
+            togglePaymentModal(false);
+            toggleCryptoModal(false);
+
+            let totalCash = cart.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
+            let dealId = Date.now();
+
+            let newDeal = {
+                id: dealId,
+                type: 'support',
+                username: 'Guest',
+                method: methodName,
+                totalPrice: cart.length ? `$${totalCash.toFixed(2)}` : null,
+                items: [...cart],
+                messages: [
+                    { sender: 'seller', text: `Hello! Thanks for choosing ${methodName}. Please chat with us here so we can arrange your payment and order together.` }
+                ]
+            };
+
+            dealsCollection.doc(String(dealId)).set(newDeal).catch(err => { console.error('Failed to save deal:', err); showBxAlert("Couldn't send your request, please try again or contact support directly.", "⚠️"); });
+            activeBuyerDeal = newDeal;
+            listenToBuyerDeal(dealId);
+
+            document.getElementById('buyer-chat-window').style.display = 'flex';
+            setBuyerChatHeader('support');
+            loadBuyerChat(newDeal.messages);
+
+            cart = [];
+            updateCartUI();
+        }
+
+        // Each crypto currency's receiving address, shown directly when the buyer taps it
+        const CRYPTO_ADDRESSES = {
+            ltc:  { label: '🪙 LTC (Litecoin)',   address: 'LKikm2Zm1mSwhEYdB7QA6oWd6EkbCHqfhV' },
+            usdt: { label: '💵 USDT (BEP20)',     address: '0x773760ec19d17815288623c330e56C75e0F2feB2' },
+            sol:  { label: '◎ SOL (Solana)',      address: 'AEfT5NP8iY1hnsRNDPfcxPoX1VYLz4kMKFKCMLSuZDB2' },
+            eth:  { label: 'Ξ ETH (Ethereum)',    address: '0x773760ec19d17815288623c330e56C75e0F2feB2' },
+            xrp:  { label: '✕ XRP (Ripple)',      address: 'rHdN13BC662FYNrDHN2heTqUDN33ggZxfU' },
+            btc:  { label: '₿ Bitcoin (BTC)',     address: 'bc1qp3nfgtl9s3uf25zq39z6qg4z2dphqkxgu4ejwd' }
+        };
+
+        function openCryptoAddress(coinKey) {
+            togglePaymentModal(false);
+            const coin = CRYPTO_ADDRESSES[coinKey];
+            if (!coin) return;
+            selectedMethod = 'Crypto';
+
+            document.getElementById('crypto-modal-label').innerText = coin.label;
+            document.getElementById('crypto-modal-addr').innerText = coin.address;
+
+            let totalCash = cart.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
+            let discounted = (totalCash * 0.9).toFixed(2);
+            document.getElementById('crypto-total-price').innerText = `$${discounted}`;
+            toggleCryptoModal(true);
+        }
+
+        function openTicketModal(isCrypto) {
+            if(isCrypto) {
+                selectedMethod = 'Crypto';
+                toggleCryptoModal(false);
+            }
+            toggleTicketModal(true);
+        }
+
+        function copyText(id) {
+            let txt = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(txt);
+            showBxAlert("Address copied to clipboard!", "📋");
+        }
+
+        // TICKET SUBMISSION & INCOMING ADMIN DEALS
+        function submitTicket() {
+            let user = document.getElementById('roblox-username').value.trim();
+            if(!user) { showBxAlert("Please write your Roblox Username first!", "✏️"); return; }
+
+            let totalCash = cart.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
+            if(selectedMethod === 'Crypto') totalCash = totalCash * 0.9;
+
+            let dealId = Date.now();
+            
+            let newDeal = {
+                id: dealId,
+                type: 'purchase',
+                username: user,
+                method: selectedMethod,
+                totalPrice: `$${totalCash.toFixed(2)}`,
+                items: [...cart],
+                messages: [
+                    { sender: 'seller', text: `Hello ${user}! Welcome to BloxStar! support. Please add our profile above so we can join and trade the items to you.` }
+                ]
+            };
+
+            dealsCollection.doc(String(dealId)).set(newDeal).catch(err => { console.error('Failed to save deal:', err); showBxAlert("Couldn't send your request, please try again or contact support directly.", "⚠️"); });
+            activeBuyerDeal = newDeal;
+            listenToBuyerDeal(dealId);
+
+            // Setup Floating chat for buyer
+            toggleTicketModal(false);
+            document.getElementById('buyer-chat-window').style.display = 'flex';
+            setBuyerChatHeader('purchase');
+            loadBuyerChat(newDeal.messages);
+
+            // clear store cart
+            cart = [];
+            updateCartUI();
+        }
+
+        // SUPPORT TICKET CREATION
+        function openSupportTicket() {
+            let dealId = Date.now();
+
+            let newDeal = {
+                id: dealId,
+                type: 'support',
+                username: 'Guest',
+                method: 'Support',
+                totalPrice: null,
+                items: [],
+                messages: [
+                    { sender: 'seller', text: `Hello! Welcome to BloxStar! support. How can we help you today?` }
+                ]
+            };
+
+            dealsCollection.doc(String(dealId)).set(newDeal).catch(err => { console.error('Failed to save deal:', err); showBxAlert("Couldn't send your request, please try again or contact support directly.", "⚠️"); });
+            activeBuyerDeal = newDeal;
+            listenToBuyerDeal(dealId);
+
+            toggleSupportModal(false);
+            document.getElementById('buyer-chat-window').style.display = 'flex';
+            setBuyerChatHeader('support');
+            loadBuyerChat(newDeal.messages);
+        }
+
+        // DEAL CHAT CREATION — start a direct trade/deal conversation with the seller (no cart/checkout needed)
+        function openDealChat() {
+            let user = document.getElementById('deal-chat-username').value.trim();
+            if(!user) { showBxAlert("Please write your Roblox Username first!", "✏️"); return; }
+
+            let dealId = Date.now();
+
+            let newDeal = {
+                id: dealId,
+                type: 'deal',
+                username: user,
+                method: 'Deal Chat',
+                totalPrice: null,
+                items: [],
+                messages: [
+                    { sender: 'seller', text: `Hello ${user}! Thanks for reaching out. What deal/trade would you like to make?` }
+                ]
+            };
+
+            dealsCollection.doc(String(dealId)).set(newDeal).catch(err => { console.error('Failed to save deal:', err); showBxAlert("Couldn't send your request, please try again or contact support directly.", "⚠️"); });
+            activeBuyerDeal = newDeal;
+            listenToBuyerDeal(dealId);
+
+            toggleDealChatModal(false);
+            document.getElementById('buyer-chat-window').style.display = 'flex';
+            setBuyerChatHeader('deal');
+            loadBuyerChat(newDeal.messages);
+        }
+
+        // SIDE-NAV "Deal Chat" BUTTON — if the buyer already has an active deal
+        // (e.g. they just bought something and closed the chat with X), reopen
+        // that exact same deal chat instead of starting a new empty one.
+        // If they don't have any active deal yet, show a friendly on-site message
+        // (not a native browser alert) that invites them to start one.
+        function openDealChatSide() {
+            if (activeBuyerDeal) {
+                document.getElementById('buyer-chat-window').style.display = 'flex';
+                setBuyerChatHeader(activeBuyerDeal.type);
+                loadBuyerChat(activeBuyerDeal.messages);
+            } else {
+                showBxAlert("You don't have an active deal yet. Open a Deal Chat or make a purchase first!", "😅");
+            }
+        }
+
+        function setBuyerChatHeader(type) {
+            const typeEl = document.getElementById('buyer-chat-type');
+            if(type === 'support') {
+                typeEl.innerText = '🎫 Support Ticket';
+                typeEl.style.color = '#e9d5ff';
+            } else if(type === 'deal') {
+                typeEl.innerText = '🤝 Deal Chat';
+                typeEl.style.color = '#fed7aa';
+            } else {
+                typeEl.innerText = '🆕 New Deal';
+                typeEl.style.color = '#ffffff';
+            }
+        }
+
+        function loadBuyerChat(messages) {
+            const container = document.getElementById('buyer-chat-messages');
+            container.innerHTML = '';
+            messages.forEach(m => {
+                container.innerHTML += `
+                    <div class="chat-msg ${m.sender}">
+                        ${m.text}
+                        <div class="chat-msg-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                    </div>
+                `;
+            });
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendChatMessage(sender, dealId = null) {
+            let inputId = sender === 'buyer' ? 'buyer-chat-input' : `admin-chat-input-${dealId}`;
+            let inputField = document.getElementById(inputId);
+            let text = inputField.value.trim();
+            if(!text) return;
+
+            if(sender === 'buyer') {
+                if(activeBuyerDeal) {
+                    const newMsg = { sender: 'buyer', text: text };
+                    activeBuyerDeal.messages.push(newMsg);
+                    loadBuyerChat(activeBuyerDeal.messages);
+                    dealsCollection.doc(String(activeBuyerDeal.id)).update({
+                        messages: firebase.firestore.FieldValue.arrayUnion(newMsg)
+                    }).catch(err => console.error('Failed to send message:', err));
+                }
+            } else {
+                let deal = adminDeals.find(d => d.id === dealId);
+                if(deal) {
+                    const newMsg = { sender: 'seller', text: text };
+                    deal.messages.push(newMsg);
+                    loadBuyerChat(deal.messages);
+                    updateAdminPanel();
+                    dealsCollection.doc(String(dealId)).update({
+                        messages: firebase.firestore.FieldValue.arrayUnion(newMsg)
+                    }).catch(err => console.error('Failed to send message:', err));
+                }
+            }
+            inputField.value = '';
+        }
+
+        // --- ADMIN SIDE AND IMPROVED CLEAR DEAL FUNCTION ---
+        function clearDeal(dealId) {
+            const closingMsg = { sender: 'seller', text: '📢 if u didnt get your item please contact support ! deal completed' };
+
+            // 1. Push the closing notice into Firestore first so the buyer's
+            //    live listener (on any device) receives it before the doc is removed.
+            dealsCollection.doc(String(dealId)).update({
+                messages: firebase.firestore.FieldValue.arrayUnion(closingMsg)
+            }).then(() => {
+                // 2. Then remove the deal — this also removes it from the Admin
+                //    Panel automatically via the realtime listener.
+                return dealsCollection.doc(String(dealId)).delete();
+            }).catch(err => console.error('Failed to clear deal:', err));
+
+            // If the admin happens to be testing in the same browser as the buyer,
+            // keep their local floating chat in sync too.
+            const buyerChatMessages = document.getElementById('buyer-chat-messages');
+            if (buyerChatMessages && activeBuyerDeal && activeBuyerDeal.id === dealId) {
+                buyerChatMessages.innerHTML += `
+                    <div class="chat-msg seller" style="background: #dc2626 !important;">
+                        📢 if u didnt get your item please contact support ! deal completed
+                        <div class="chat-msg-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                    </div>
+                `;
+                buyerChatMessages.scrollTop = buyerChatMessages.scrollHeight;
+            }
+
+            showBxAlert("Notification sent to buyer and deal cleared!", "📢");
+
+            if (activeBuyerDeal && activeBuyerDeal.id === dealId) activeBuyerDeal = null;
+        }
+
+        function updateAdminPanel() {
+            const adminList = document.getElementById('admin-deals-list');
+            const adminCount = document.getElementById('admin-deal-count');
+            
+            if (adminDeals.length === 0) {
+                adminList.innerHTML = `<div class="no-deals">No incoming deals yet. Waiting for buyers... 💤</div>`;
+                adminCount.innerText = "0 Live Deals";
+                return;
+            }
+            
+            adminCount.innerText = `${adminDeals.length} Live Deals`;
+            adminList.innerHTML = '';
+            
+            adminDeals.forEach(deal => {
+                let isSupport = deal.type === 'support';
+                let isDealChat = deal.type === 'deal';
+                let hasItems = deal.items && deal.items.length > 0;
+
+                let petCardsHTML = '';
+                if(hasItems) {
+                    petCardsHTML = `
+                        <div class="deal-pets">
+                            ${deal.items.map(i => `
+                                <div class="deal-pet-card">
+                                    <span class="wm-mini" style="width:35px;height:35px;background:#334153;border-radius:6px;">
+                                        <img src="${i.img}" style="width:100%;height:100%;object-fit:contain;">
+                                    </span>
+                                    <div class="deal-pet-info">
+                                        <span class="deal-pet-name">${i.name}</span>
+                                        <span class="deal-pet-meta">${i.variant.toUpperCase()} x${i.qty}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else if(isSupport) {
+                    petCardsHTML = `<div class="support-note">🎫 This is a support ticket — no items attached, just chat with the buyer below.</div>`;
+                } else {
+                    petCardsHTML = `<div class="support-note">🤝 This is a deal chat — negotiate the trade with the buyer below.</div>`;
+                }
+
+                let chatMessagesHTML = deal.messages.map(m => `
+                    <div style="font-size:12px; margin-bottom:4px; color:${m.sender === 'seller' ? '#38bdf8' : '#fff'}">
+                        <strong>${m.sender === 'seller' ? 'Me' : 'Buyer'}:</strong> ${m.text}
+                    </div>
+                `).join('');
+
+                let typeBadgeHTML = isSupport
+                    ? `<span class="deal-type-badge support-badge">🎫 Support Ticket</span>`
+                    : (isDealChat
+                        ? `<span class="deal-type-badge deal-chat-badge">🤝 Deal Chat</span>`
+                        : `<span class="deal-type-badge new-deal">🆕 New Deal</span>`);
+
+                let footerHTML = isSupport
+                    ? `<span class="deal-total" style="color:#a855f7;">${deal.totalPrice ? 'Support Ticket • ' + deal.totalPrice : 'Support Ticket'}</span>`
+                    : (isDealChat
+                        ? `<span class="deal-total" style="color:#22c55e;">Deal Chat</span>`
+                        : `<span class="deal-total">Paid: ${deal.totalPrice}</span>`);
+
+                adminList.innerHTML += `
+                    <div class="deal-item ${!hasItems ? 'support-ticket' : ''}">
+                        <div class="deal-info-side">
+                            <div class="deal-top">
+                                <span class="deal-user">👤 Username: ${deal.username}</span>
+                                ${typeBadgeHTML}
+                                ${deal.method ? `<span class="deal-status-badge">${deal.method}</span>` : ''}
+                            </div>
+                            ${petCardsHTML}
+                            <div class="deal-footer">
+                                ${footerHTML}
+                                <button class="clear-deal-btn" onclick="clearDeal(${deal.id})">Clear Deal ✓</button>
+                            </div>
+                        </div>
+                        <div class="deal-chat-side">
+                            <div style="font-weight:bold; font-size:14px; margin-bottom:5px; color:#cbd5e1; border-bottom:1px solid #475569;">Live Chat Counterpart</div>
+                            <div style="flex:1; background:#1e293b; border-radius:8px; padding:10px; max-height:140px; overflow-y:auto; margin-bottom:5px;">
+                                ${chatMessagesHTML}
+                            </div>
+                            <div style="display:flex; gap:5px;">
+                                <input type="text" id="admin-chat-input-${deal.id}" style="flex:1; padding:6px; border-radius:4px; border:0; font-size:13px;" placeholder="Reply to buyer..." onkeypress="if(event.key==='Enter'){ event.preventDefault(); sendChatMessage('seller', ${deal.id}); }">
+                                <button onclick="sendChatMessage('seller', ${deal.id})" style="background:#f97316; border:0; color:white; padding:0 12px; border-radius:4px; cursor:pointer; font-size:12px; font-weight:bold;">Reply</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // INITIAL RUN
+        render();
+    </script>
+</body>
+
+</html>
